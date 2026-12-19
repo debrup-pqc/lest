@@ -1,0 +1,815 @@
+/*
+ * lest: LWE, NTRU and SIS security estimates, a port of malb/lattice-estimator.
+ *
+ *   lest estimate [--rough] [--corrected] [--json] [--deny a,b] [--jobs N] [parameters]
+ *       All attacks of LWE.estimate() (or LWE.estimate.rough()) per parameter set, printed like
+ *       the reference, with the cheapest attack marked. Parameters come from stdin as JSON
+ *       lines, or from options:
+ *           --n 1024 --q 12289 [--m oo] --Xs Ternary --Xe DiscreteGaussian:3.19
+ *       Distributions: Binary, Ternary, DiscreteGaussian:s, CenteredBinomial:eta,
+ *       Uniform:a:b, UniformMod:q, SparseTernary:p:m, TUniform:b.
+ *       --corrected replaces the reference's numerical defects by accurate computation
+ *       (see le_set_corrected in include/lest.h); the default reproduces the reference.
+ *
+ *   lest ntru [--json] [--cost-model M] [--corrected] [--deny a,b] [--jobs N] [--attacks a,b]
+ *            [--n N --q Q --Xs DIST --Xe DIST [--type matrix|circulant|fixed]]
+ *       NTRU.estimate(): usvp, dsd, bdd, bdd_hybrid, bdd_mitm_hybrid. JSON lines as below, plus
+ *       "ntru_type"; m is set to n.
+ *
+ *   lest sis [--json] [--cost-model M] [--corrected] [--attack lattice|large_norm]
+ *            [--n N --q Q --m M --bound B [--norm 2|oo]]
+ *       SIS.estimate(): the lattice attack, and large_norm for Euclidean bounds above q.
+ *
+ *   lest --version
+ *
+ *   lest [--attacks usvp,bdd,dual,dual_hybrid,...] < params.jsonl > results.jsonl
+ *       Selected attacks, one JSON line per (set, attack); used by tools/check.py.
+ *
+ * Input, one object per line (same format as validation/lwe/params.jsonl):
+ *   {"id": "...", "n": 1024, "q": 12289, "m": "oo",
+ *    "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.19}}
+ * Output, one object per (set, attack), with the reference's cost keys (large values as log2_*).
+ */
+#include <math.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+#include "compat.h"
+#include "lest.h"
+
+/* ---- minimal JSON access: enough for flat objects with one level of nesting ------------- */
+
+static const char *skip_ws(const char *s)
+{
+    while (*s == ' ' || *s == '\t' || *s == '\n' || *s == '\r') s++;
+    return s;
+}
+
+/* s points at the start of a value; returns the first character after it */
+static const char *skip_value(const char *s)
+{
+    if (*s == '"') {
+        for (s++; *s && *s != '"'; s++)
+            if (*s == '\\' && s[1]) s++;
+        return *s ? s + 1 : s;
+    }
+    if (*s == '{' || *s == '[') {
+        int depth = 0;
+        for (; *s; s++) {
+            if (*s == '"') { s = skip_value(s) - 1; continue; }
+            if (*s == '{' || *s == '[') depth++;
+            if (*s == '}' || *s == ']') { if (--depth == 0) return s + 1; }
+        }
+        return s;
+    }
+    while (*s && *s != ',' && *s != '}' && *s != ']') s++;
+    return s;
+}
+
+/* value of `key` among the direct members of the object starting at `obj`, or NULL */
+static const char *json_get(const char *obj, const char *key)
+{
+    size_t klen = strlen(key);
+    const char *s = skip_ws(obj);
+    if (*s != '{') return NULL;
+    s = skip_ws(s + 1);
+    while (*s == '"') {
+        const char *k = s + 1;
+        const char *kend = skip_value(s);
+        s = skip_ws(kend);
+        if (*s != ':') return NULL;
+        s = skip_ws(s + 1);
+        if ((size_t)(kend - 1 - k) == klen && strncmp(k, key, klen) == 0) return s;
+        s = skip_ws(skip_value(s));
+        if (*s != ',') return NULL;
+        s = skip_ws(s + 1);
+    }
+    return NULL;
+}
+
+/* copies a string or bare token value into buf */
+static bool json_token(const char *v, char *buf, size_t n)
+{
+    if (!v) return false;
+    const char *end = skip_value(v);
+    if (*v == '"') { v++; end--; }
+    while (end > v && (end[-1] == ' ' || end[-1] == '\n' || end[-1] == '\r')) end--;
+    size_t len = (size_t)(end - v);
+    if (len + 1 > n) return false;
+    memcpy(buf, v, len);
+    buf[len] = 0;
+    return true;
+}
+
+static bool json_number(const char *obj, const char *key, double *out)
+{
+    char buf[64];
+    if (!json_token(json_get(obj, key), buf, sizeof buf)) return false;
+    *out = strtod(buf, NULL);
+    return true;
+}
+
+/* ---- parameter sets --------------------------------------------------------------------- */
+
+static bool parse_nd(const char *obj, le_nd *D)
+{
+    char kind[32];
+    double a = 0, b = 0;
+    if (!obj || !json_token(json_get(obj, "kind"), kind, sizeof kind)) return false;
+    if (!strcmp(kind, "DiscreteGaussian")) {
+        if (!json_number(obj, "stddev", &a)) return false;
+        *D = le_nd_gaussian(a);
+    } else if (!strcmp(kind, "CenteredBinomial")) {
+        if (!json_number(obj, "eta", &a)) return false;
+        *D = le_nd_centered_binomial((int64_t)a);
+    } else if (!strcmp(kind, "Uniform")) {
+        if (!json_number(obj, "a", &a) || !json_number(obj, "b", &b)) return false;
+        *D = le_nd_uniform(a, b);
+    } else if (!strcmp(kind, "UniformMod")) {
+        if (!json_number(obj, "q", &a)) return false;
+        *D = le_nd_uniform_mod(a);
+    } else if (!strcmp(kind, "SparseTernary")) {
+        if (!json_number(obj, "p", &a) || !json_number(obj, "m", &b)) return false;
+        *D = le_nd_sparse_ternary((int64_t)a, (int64_t)b, -1);
+    } else if (!strcmp(kind, "TUniform")) {
+        if (!json_number(obj, "b", &a)) return false;
+        *D = le_nd_tuniform((int64_t)a);
+    } else if (!strcmp(kind, "Binary")) {
+        *D = le_nd_uniform(0, 1);
+    } else if (!strcmp(kind, "Ternary")) {
+        *D = le_nd_uniform(-1, 1);
+    } else {
+        return false;
+    }
+    return true;
+}
+
+static bool parse_params(const char *line, le_params *p, char *id, size_t idlen)
+{
+    static char q[8192];
+    char mbuf[64];
+    double n;
+    le_nd Xs, Xe;
+    if (!json_token(json_get(line, "id"), id, idlen)) return false;
+    if (!json_number(line, "n", &n)) return false;
+    if (!json_token(json_get(line, "q"), q, sizeof q)) return false;
+    if (!json_token(json_get(line, "m"), mbuf, sizeof mbuf)) return false;
+    if (!parse_nd(json_get(line, "Xs"), &Xs) || !parse_nd(json_get(line, "Xe"), &Xe)) return false;
+    double m = strcmp(mbuf, "oo") == 0 ? INFINITY : strtod(mbuf, NULL);
+    *p = le_params_make((int64_t)n, le_ln_decimal(q), Xs, Xe, m);
+    le_params_set_modulus(p, q);
+    return true;
+}
+
+/* ---- output ----------------------------------------------------------------------------- */
+
+static void put_log2(const char *key, double v, bool *first)
+{
+    if (isnan(v)) return;
+    printf("%s\"%s\": ", *first ? "" : ", ", key);
+    if (isinf(v)) printf("\"oo\"");
+    else printf("%.17g", v);
+    *first = false;
+}
+
+static void put_long(const char *key, int64_t v, bool *first)
+{
+    if (v < 0) return;
+    printf("%s\"%s\": %" PRId64, *first ? "" : ", ", key, v);
+    *first = false;
+}
+
+static void print_cost_json(const le_cost *c)
+{
+    bool first = true;
+    printf("{");
+    put_log2("log2_rop", c->rop, &first);
+    put_log2("log2_red", c->red, &first);
+    put_log2("log2_svp", c->svp, &first);
+    put_log2("log2_mem", c->mem, &first);
+    put_log2("log2_m", c->m, &first);
+    put_log2("log2_repetitions", c->repetitions, &first);
+    put_log2("log2_guess", c->guess, &first);
+    put_log2("log2_N", c->N, &first);
+    put_log2("log2_|S|", c->S, &first);
+    put_log2("log2_prob", c->prob, &first);
+    put_log2("log2_sieve", c->sieve, &first);
+    if (!isnan(c->delta)) { printf("%s\"delta\": %.17g", first ? "" : ", ", c->delta); first = false; }
+    put_long("beta", c->beta, &first);
+    if (!isnan(c->beta_real)) { printf("%s\"beta\": %.17g", first ? "" : ", ", c->beta_real); first = false; }
+    put_long("eta", c->eta, &first);
+    put_long("ell", c->ell_q, &first);
+    put_long("d", c->d, &first);
+    put_long("p", c->p, &first);
+    put_long("zeta", c->zeta, &first);
+    put_long("t", c->t, &first);
+    put_long("beta_", c->beta_, &first);
+    put_long("dreg", c->dreg, &first);
+    put_long("b", c->b, &first);
+    put_long("t1", c->t1, &first);
+    put_long("t2", c->t2, &first);
+    put_long("ell", c->ell, &first);
+    put_long("#cod", c->n_cod, &first);
+    put_long("#top", c->n_top, &first);
+    put_long("#test", c->n_test, &first);
+    printf("}");
+}
+
+static const char *status_name[] = {"ok", "inf", "error"};
+
+static void print_result(const char *id, const char *attack, const le_result *r, double seconds)
+{
+    printf("{\"id\": \"%s\", \"attack\": \"%s\", \"status\": \"%s\", \"seconds\": %.6g",
+           id, attack, status_name[r->status], seconds);
+    if (r->status == LE_ERROR) {
+        printf(", \"error\": \"%s\"}\n", r->error);
+        return;
+    }
+    printf(", \"cost\": ");
+    print_cost_json(&r->cost);
+    printf("}\n");
+}
+
+/* ---- the reference's Cost.__repr__, roughly ------------------------------------------------ */
+
+/* a quantity given as log2: small values in full, large ones as a power of two */
+static void put_human_log2(const char *key, double l2, bool *first)
+{
+    if (isnan(l2)) return;
+    printf("%s%s: ", *first ? "" : ", ", key);
+    *first = false;
+    if (isinf(l2)) { printf(l2 > 0 ? "\u22482^inf" : "0"); return; }
+    double v = exp2(l2);
+    if (l2 > -11 && l2 < 11) {
+        if (fabs(v - round(v)) < 1e-7) printf("%.0f", round(v));
+        else printf("%.3f", v);
+    } else {
+        printf("\u22482^%.1f", l2);
+    }
+}
+
+static void put_human_long(const char *key, int64_t v, bool *first)
+{
+    if (v < 0) return;
+    printf("%s%s: %" PRId64, *first ? "" : ", ", key, v);
+    *first = false;
+}
+
+static void print_cost_human(const char *attack, const le_cost *c)
+{
+    bool f = true;
+    put_human_log2("rop", c->rop, &f);
+    if (!strcmp(attack, "bkw")) {
+        put_human_log2("m", c->m, &f);
+        put_human_log2("mem", c->mem, &f);
+        put_human_long("b", c->b, &f);
+        put_human_long("t1", c->t1, &f);
+        put_human_long("t2", c->t2, &f);
+        put_human_long("\u2113", c->ell, &f);
+        put_human_long("#cod", c->n_cod, &f);
+        put_human_long("#top", c->n_top, &f);
+        put_human_long("#test", c->n_test, &f);
+    } else if (!strcmp(attack, "arora-gb")) {
+        put_human_log2("m", c->m, &f);
+        put_human_long("dreg", c->dreg, &f);
+        put_human_long("t", c->t, &f);
+        put_human_log2("mem", c->mem, &f);
+        put_human_log2("\u21bb", c->repetitions, &f);
+        put_human_long("\u03b6", c->zeta, &f);
+        put_human_log2("|S|", c->S, &f);
+    } else {
+        put_human_log2("red", c->red, &f);
+        put_human_log2("svp", c->svp, &f);
+        put_human_log2("guess", c->guess, &f);
+        put_human_log2("mem", c->mem, &f);
+        if (!strcmp(attack, "dual")) put_human_log2("m", c->m, &f);
+        if (!isnan(c->delta)) { printf("%s\u03b4: %.6f", f ? "" : ", ", c->delta); f = false; }
+        put_human_long("\u03b2", c->beta, &f);
+        if (!isnan(c->beta_real)) { printf("%s\u03b2: %.1f", f ? "" : ", ", c->beta_real); f = false; }
+        put_human_long("\u03b7", c->eta, &f);
+        put_human_long("\u2113", c->ell_q, &f);
+        put_human_long("p", c->p, &f);
+        put_human_long("\u03b6", c->zeta, &f);
+        put_human_long("t", c->t, &f);
+        put_human_long("\u03b2'", c->beta_, &f);
+        put_human_log2("|S|", c->S, &f);
+        put_human_long("d", c->d, &f);
+        if (strcmp(attack, "dual")) put_human_log2("m", c->m, &f);
+        put_human_log2("\u21bb", c->repetitions, &f);
+    }
+    printf("\n");
+}
+
+static double now(void) { return le_now(); }
+
+/* ---- lest estimate ------------------------------------------------------------------------ */
+
+/* "DiscreteGaussian:3.19" etc. as the JSON object parse_nd() reads */
+static bool dist_json(const char *spec, char *out, size_t n)
+{
+    char kind[64];
+    double a = 0, b = 0;
+    int k = sscanf(spec, "%63[^:]:%lf:%lf", kind, &a, &b);
+    if (k < 1) return false;
+    if (!strcmp(kind, "DG") || !strcmp(kind, "Gaussian")) snprintf(kind, sizeof kind, "DiscreteGaussian");
+    if (!strcmp(kind, "CBD")) snprintf(kind, sizeof kind, "CenteredBinomial");
+    if (!strcmp(kind, "Binary") || !strcmp(kind, "Ternary")) snprintf(out, n, "{\"kind\": \"%s\"}", kind);
+    else if (!strcmp(kind, "DiscreteGaussian") && k == 2) snprintf(out, n, "{\"kind\": \"%s\", \"stddev\": %.17g}", kind, a);
+    else if (!strcmp(kind, "CenteredBinomial") && k == 2) snprintf(out, n, "{\"kind\": \"%s\", \"eta\": %.0f}", kind, a);
+    else if (!strcmp(kind, "Uniform") && k == 3) snprintf(out, n, "{\"kind\": \"%s\", \"a\": %.0f, \"b\": %.0f}", kind, a, b);
+    else if (!strcmp(kind, "UniformMod") && k == 2) snprintf(out, n, "{\"kind\": \"%s\", \"q\": %.0f}", kind, a);
+    else if (!strcmp(kind, "SparseTernary") && k >= 2) snprintf(out, n, "{\"kind\": \"%s\", \"p\": %.0f, \"m\": %.0f}", kind, a, k == 3 ? b : a);
+    else if (!strcmp(kind, "TUniform") && k == 2) snprintf(out, n, "{\"kind\": \"%s\", \"b\": %.0f}", kind, a);
+    else return false;
+    return true;
+}
+
+/* where each attack comes from, as the reference's docstrings cite it */
+static const char *attack_source(const char *name)
+{
+    static const struct { const char *name, *src; } t[] = {
+        {"arora-gb", "[ICALP:AroGe11], [EPRINT:ACFP14]"},
+        {"bkw", "[C:GuoJohSta15]"},
+        {"usvp", "[USENIX:ADPS16], [ACISP:BaiGal14]"},
+        {"bdd", "[RSA:LiuNgu13]"},
+        {"bdd_hybrid", "[SAC:AlbCurWun19]"},
+        {"bdd_mitm_hybrid", "[C:HowgraveGraham07]"},
+        {"dual", "[PQCBook:MicReg09]"},
+        {"dual_hybrid", "[MATZOV22], [AC:GuoJoh21]"},
+        {"dsd", "[EC:KirFou17], [AC:DucWoe21]"},
+        {"large_norm", "[C:DucEspPos23]"},
+    };
+    for (size_t i = 0; i < sizeof t / sizeof *t; i++)
+        if (!strcmp(t[i].name, name)) return t[i].src;
+    return "";
+}
+
+/* what produced an estimate: enough to reproduce it */
+static void print_provenance(le_rc model, bool rough)
+{
+    printf("\"provenance\": {\"lest\": \"%s\", \"reference\": \"malb/lattice-estimator@%s\", "
+           "\"cost_model\": \"%s\", \"shape_model\": \"GSA\", \"mode\": \"%s\", "
+           "\"numerics\": \"costs as log2 in IEEE-754 double\"}",
+           LEST_VERSION, LEST_REFERENCE_COMMIT, rough || model == LE_RC_ADPS16 ? "ADPS16" : "MATZOV",
+           le_get_corrected() ? "corrected" : "faithful");
+}
+
+static void print_estimate(const char *id, const le_estimate_result *r, bool json, bool rough, le_rc model)
+{
+    if (json) {
+        printf("{\"id\": \"%s\", \"mode\": \"%s\", \"corrected\": %s, ", id, rough ? "rough" : "estimate",
+               le_get_corrected() ? "true" : "false");
+        print_provenance(model, rough);
+        printf(", \"attacks\": {");
+        for (int i = 0; i < r->n; i++) {
+            const le_estimate_entry *e = &r->e[i];
+            printf("%s\"%s\": {\"status\": \"%s\", \"shown\": %s, \"source\": \"%s\", \"seconds\": %.6g",
+                   i ? ", " : "", e->name, status_name[e->result.status], e->shown ? "true" : "false",
+                   attack_source(e->name), e->seconds);
+            if (e->result.status == LE_ERROR) printf(", \"error\": \"%s\"}", e->result.error);
+            else { printf(", \"cost\": "); print_cost_json(&e->result.cost); printf("}"); }
+        }
+        printf("}");
+        if (r->best >= 0)
+            printf(", \"min\": {\"attack\": \"%s\", \"log2_rop\": %.17g}", r->e[r->best].name, r->e[r->best].result.cost.rop);
+        printf("}\n");
+        return;
+    }
+    printf("%s%s\n", id, le_get_corrected() ? "  (corrected mode)" : "");
+    for (int i = 0; i < r->n; i++) {
+        const le_estimate_entry *e = &r->e[i];
+        if (e->result.status == LE_ERROR) {
+            printf("  %-20s :: failed: %s\n", e->name, e->result.error);
+            continue;
+        }
+        if (!e->shown) continue;
+        printf("%s %-20s :: ", i == r->best ? "*" : " ", e->name);
+        print_cost_human(e->name, &e->result.cost);
+    }
+    if (r->best >= 0)
+        printf("  security: 2^%.1f (%s)\n", r->e[r->best].result.cost.rop, r->e[r->best].name);
+    else
+        printf("  security: no attack applies\n");
+}
+
+/* decimal digits of a modulus given as digits, or as B^k, B^k+c or B^k-c (small B, c) */
+static bool modulus_digits(const char *spec, char *out, size_t n)
+{
+    uint64_t B, k;
+    int64_t c = 0;
+    char sign = 0;
+    if (strspn(spec, "0123456789") == strlen(spec) && *spec) {
+        if (strlen(spec) + 1 > n) return false;
+        strcpy(out, spec);
+        return true;
+    }
+    int got = sscanf(spec, "%" SCNu64 "^%" SCNu64 "%c%" SCNd64, &B, &k, &sign, &c);
+    if (got < 2 || B < 2 || B > 1000000 || (got >= 3 && sign != '+' && sign != '-') || got == 3) return false;
+    /* little-endian decimal digits */
+    size_t len = 1;
+    memset(out, 0, n);
+    out[0] = 1;
+    for (uint64_t i = 0; i < k; i++) {
+        uint64_t carry = 0;
+        for (size_t j = 0; j < len; j++) {
+            uint64_t v = (uint64_t)out[j] * B + carry;
+            out[j] = (char)(v % 10);
+            carry = v / 10;
+        }
+        while (carry) {
+            if (len + 1 >= n) return false;
+            out[len++] = (char)(carry % 10);
+            carry /= 10;
+        }
+    }
+    if (got == 4 && c) {
+        int64_t d = sign == '+' ? c : -c;
+        for (size_t j = 0; d != 0 && j < n - 1; j++) {
+            int64_t v = (j < len ? out[j] : 0) + d % 10;
+            d /= 10;
+            if (v < 0) { v += 10; d -= 1; }
+            if (v > 9) { v -= 10; d += 1; }
+            out[j] = (char)v;
+            if (j >= len) len = j + 1;
+        }
+        while (len > 1 && out[len - 1] == 0) len--;
+    }
+    for (size_t j = 0; j < len / 2; j++) { char t = out[j]; out[j] = out[len - 1 - j]; out[len - 1 - j] = t; }
+    for (size_t j = 0; j < len; j++) out[j] = (char)('0' + out[j]);
+    out[len] = 0;
+    return true;
+}
+
+static int estimate_main(int argc, char **argv)
+{
+    le_estimate_opts opts = {false, LE_RC_MATZOV, NULL, 1};
+    bool json = false;
+    const char *n = NULL, *q = NULL, *m = "oo", *Xs = NULL, *Xe = NULL, *id = "params";
+    for (int i = 2; i < argc; i++) {
+        const char *a = argv[i];
+        bool has = i + 1 < argc;
+        if (!strcmp(a, "--rough")) opts.rough = true;
+        else if (!strcmp(a, "--corrected")) le_set_corrected(true);
+        else if (!strcmp(a, "--cost-model") && has) {
+            const char *mname = argv[++i];
+            if (!strcmp(mname, "ADPS16")) opts.model = LE_RC_ADPS16;
+            else if (!strcmp(mname, "MATZOV")) opts.model = LE_RC_MATZOV;
+            else { fprintf(stderr, "--cost-model: MATZOV or ADPS16\n"); return 2; }
+        }
+        else if (!strcmp(a, "--json")) json = true;
+        else if (!strcmp(a, "--deny") && has) opts.deny = argv[++i];
+        else if (!strcmp(a, "--jobs") && has) opts.jobs = atoi(argv[++i]);
+        else if (!strcmp(a, "--n") && has) n = argv[++i];
+        else if (!strcmp(a, "--q") && has) q = argv[++i];
+        else if (!strcmp(a, "--m") && has) m = argv[++i];
+        else if (!strcmp(a, "--Xs") && has) Xs = argv[++i];
+        else if (!strcmp(a, "--Xe") && has) Xe = argv[++i];
+        else if (!strcmp(a, "--id") && has) id = argv[++i];
+        else {
+            fprintf(stderr, "usage: %s estimate [--rough] [--corrected] [--cost-model MATZOV|ADPS16] [--json] [--deny a,b] [--jobs N]\n"
+                            "         [--n N --q Q [--m M|oo] --Xs DIST --Xe DIST [--id NAME]] [< params.jsonl]\n", argv[0]);
+            return 2;
+        }
+    }
+
+    char *line = NULL;
+    size_t cap = 0;
+    static char given[12288], qdigits[8192];
+    bool from_args = n || q || Xs || Xe;
+    if (from_args) {
+        char xs[256], xe[256];
+        if (!n || !q || !Xs || !Xe || !dist_json(Xs, xs, sizeof xs) || !dist_json(Xe, xe, sizeof xe)) {
+            fprintf(stderr, "need --n, --q, --Xs and --Xe (e.g. --Xs Ternary --Xe DiscreteGaussian:3.19)\n");
+            return 2;
+        }
+        if (!modulus_digits(q, qdigits, sizeof qdigits)) {
+            fprintf(stderr, "--q: give the modulus as digits or as B^k, B^k+c, B^k-c\n");
+            return 2;
+        }
+        q = qdigits;
+        snprintf(given, sizeof given, "{\"id\": \"%s\", \"n\": %s, \"q\": \"%s\", \"m\": \"%s\", \"Xs\": %s, \"Xe\": %s}",
+                 id, n, q, m, xs, xe);
+    }
+    int bad = 0;
+    for (int64_t lineno = 1;; lineno++) {
+        const char *text;
+        if (from_args) {
+            if (lineno > 1) break;
+            text = given;
+        } else {
+            if (le_getline(&line, &cap, stdin) <= 0) break;
+            text = line;
+            if (*skip_ws(text) == 0) continue;
+        }
+        le_params p;
+        char pid[128];
+        if (!parse_params(text, &p, pid, sizeof pid)) {
+            fprintf(stderr, "line %" PRId64 ": cannot parse parameter set\n", lineno);
+            bad = 1;
+            continue;
+        }
+        le_estimate_result r;
+        if (le_estimate(&p, &opts, &r) != 0) {
+            fprintf(stderr, "%s: InsufficientSamplesError: m < 1\n", pid);
+            bad = 1;
+            continue;
+        }
+        print_estimate(pid, &r, json, opts.rough, opts.model);
+        fflush(stdout);
+    }
+    free(line);
+    return bad;
+}
+
+static le_result run_attack(const char *attack, const le_params *p)
+{
+    if (!strcmp(attack, "usvp")) return le_primal_usvp(p, LE_RC_MATZOV);
+    if (!strcmp(attack, "rough_usvp")) return le_primal_usvp(p, LE_RC_ADPS16);
+    if (!strcmp(attack, "bdd")) return le_primal_bdd(p, LE_RC_MATZOV);
+    if (!strcmp(attack, "bdd_hybrid")) return le_primal_hybrid(p, LE_RC_MATZOV, false, false);
+    if (!strcmp(attack, "bdd_mitm_hybrid")) return le_primal_hybrid(p, LE_RC_MATZOV, true, true);
+    if (!strcmp(attack, "bkw")) return le_coded_bkw(p);
+    if (!strcmp(attack, "arora-gb")) return le_arora_gb(p);
+    if (!strcmp(attack, "dual")) return le_dual(p, LE_RC_MATZOV);
+    if (!strcmp(attack, "dual_hybrid")) return le_dual_hybrid(p, LE_RC_MATZOV);
+    if (!strcmp(attack, "rough_dual_hybrid")) return le_dual_hybrid(p, LE_RC_ADPS16);
+    le_result r = {0};
+    r.status = LE_ERROR;
+    snprintf(r.error, sizeof r.error, "unknown attack %s", attack);
+    return r;
+}
+
+/* ---- lest ntru ---------------------------------------------------------------------------- */
+
+static bool parse_ntru(const char *line, le_ntru_params *np, char *id, size_t idlen)
+{
+    le_params p;
+    char type[32];
+    if (!parse_params(line, &p, id, idlen)) return false;
+    le_ntru_type t = LE_NTRU_MATRIX;
+    if (json_token(json_get(line, "ntru_type"), type, sizeof type)) {
+        if (!strcmp(type, "circulant")) t = LE_NTRU_CIRCULANT;
+        else if (!strcmp(type, "fixed")) t = LE_NTRU_FIXED;
+        else if (strcmp(type, "matrix")) return false;
+    }
+    *np = le_ntru_make(p.n, p.lnq, p.Xs, p.Xe, p.m, t);
+    np->p.q = p.q;
+    np->p.pow2_gap = p.pow2_gap;
+    np->p.ceil_log2q = p.ceil_log2q;
+    return true;
+}
+
+static int ntru_main(int argc, char **argv)
+{
+    le_estimate_opts opts = {false, LE_RC_MATZOV, NULL, 1};
+    bool json = false;
+    const char *attacks = NULL;
+    const char *n = NULL, *q = NULL, *Xs = NULL, *Xe = NULL, *type = "matrix", *id = "ntru";
+    for (int i = 2; i < argc; i++) {
+        const char *a = argv[i];
+        bool has = i + 1 < argc;
+        if (!strcmp(a, "--corrected")) le_set_corrected(true);
+        else if (!strcmp(a, "--cost-model") && has) {
+            const char *mname = argv[++i];
+            if (!strcmp(mname, "ADPS16")) opts.model = LE_RC_ADPS16;
+            else if (!strcmp(mname, "MATZOV")) opts.model = LE_RC_MATZOV;
+            else { fprintf(stderr, "--cost-model: MATZOV or ADPS16\n"); return 2; }
+        }
+        else if (!strcmp(a, "--json")) json = true;
+        else if (!strcmp(a, "--attacks") && has) attacks = argv[++i];
+        else if (!strcmp(a, "--deny") && has) opts.deny = argv[++i];
+        else if (!strcmp(a, "--jobs") && has) opts.jobs = atoi(argv[++i]);
+        else if (!strcmp(a, "--n") && has) n = argv[++i];
+        else if (!strcmp(a, "--q") && has) q = argv[++i];
+        else if (!strcmp(a, "--Xs") && has) Xs = argv[++i];
+        else if (!strcmp(a, "--Xe") && has) Xe = argv[++i];
+        else if (!strcmp(a, "--type") && has) type = argv[++i];
+        else if (!strcmp(a, "--id") && has) id = argv[++i];
+        else {
+            fprintf(stderr, "usage: %s ntru [--corrected] [--cost-model MATZOV|ADPS16] [--json] [--deny a,b] [--jobs N]\n"
+                            "         [--attacks usvp,dsd,bdd,bdd_hybrid,bdd_mitm_hybrid]\n"
+                            "         [--n N --q Q --Xs DIST --Xe DIST [--type matrix|circulant|fixed] [--id NAME]] [< ntru.jsonl]\n",
+                    argv[0]);
+            return 2;
+        }
+    }
+    static char given[12288], qdigits[8192];
+    bool from_args = n || q || Xs || Xe;
+    if (from_args) {
+        char xs[256], xe[256];
+        if (!n || !q || !Xs || !Xe || !dist_json(Xs, xs, sizeof xs) || !dist_json(Xe, xe, sizeof xe)
+            || !modulus_digits(q, qdigits, sizeof qdigits)) {
+            fprintf(stderr, "need --n, --q, --Xs and --Xe (e.g. --Xs UniformMod:3 --Xe UniformMod:3)\n");
+            return 2;
+        }
+        snprintf(given, sizeof given, "{\"id\": \"%s\", \"n\": %s, \"q\": \"%s\", \"m\": %s, \"Xs\": %s, \"Xe\": %s, "
+                 "\"ntru_type\": \"%s\"}", id, n, qdigits, n, xs, xe, type);
+    }
+    char *line = NULL;
+    size_t cap = 0;
+    int bad = 0;
+    for (int64_t lineno = 1;; lineno++) {
+        const char *text;
+        if (from_args) { if (lineno > 1) break; text = given; }
+        else { if (le_getline(&line, &cap, stdin) <= 0) break; text = line; if (*skip_ws(text) == 0) continue; }
+        le_ntru_params p;
+        char pid[128];
+        if (!parse_ntru(text, &p, pid, sizeof pid)) {
+            fprintf(stderr, "line %" PRId64 ": cannot parse NTRU parameters\n", lineno);
+            bad = 1;
+            continue;
+        }
+        if (attacks) {
+            /* one JSON line per (set, attack), each on the normalised instance; for tools/check_ntru.py */
+            char list[256];
+            snprintf(list, sizeof list, "%s", attacks);
+            for (char *a = strtok(list, ","); a; a = strtok(NULL, ",")) {
+                double t0 = now();
+                le_result r = le_ntru_attack(&p, a, opts.model);
+                print_result(pid, a, &r, now() - t0);
+            }
+        } else {
+            le_estimate_result r;
+            if (le_ntru_estimate(&p, &opts, &r) != 0) {
+                fprintf(stderr, "%s: InsufficientSamplesError: m < 1\n", pid);
+                bad = 1;
+                continue;
+            }
+            print_estimate(pid, &r, json, false, opts.model);
+        }
+        fflush(stdout);
+    }
+    free(line);
+    return bad;
+}
+
+/* ---- lest sis ----------------------------------------------------------------------------- */
+
+static bool parse_sis(const char *line, le_sis_params *p, char *id, size_t idlen)
+{
+    static char q[8192];
+    char buf[64];
+    double n, m, B;
+    if (!json_token(json_get(line, "id"), id, idlen)) snprintf(id, idlen, "sis");
+    if (!json_number(line, "n", &n) || !json_number(line, "m", &m) || !json_number(line, "length_bound", &B)) return false;
+    if (!json_token(json_get(line, "q"), q, sizeof q)) return false;
+    if (!json_token(json_get(line, "norm"), buf, sizeof buf)) snprintf(buf, sizeof buf, "2");
+    memset(p, 0, sizeof *p);
+    p->n = (int64_t)n;
+    p->m = m;
+    p->length_bound = B;
+    p->lnq = le_ln_decimal(q);
+    p->q = strtod(q, NULL);
+    p->infinity_norm = !strcmp(buf, "oo") || !strcmp(buf, "inf");
+    return true;
+}
+
+static int sis_main(int argc, char **argv)
+{
+    le_rc model = LE_RC_MATZOV;
+    bool json = false;
+    const char *n = NULL, *q = NULL, *m = NULL, *B = NULL, *norm = "2", *id = "sis", *attack = NULL;
+    for (int i = 2; i < argc; i++) {
+        const char *a = argv[i];
+        bool has = i + 1 < argc;
+        if (!strcmp(a, "--json")) json = true;
+        else if (!strcmp(a, "--corrected")) le_set_corrected(true);
+        else if (!strcmp(a, "--cost-model") && has) model = !strcmp(argv[++i], "ADPS16") ? LE_RC_ADPS16 : LE_RC_MATZOV;
+        else if (!strcmp(a, "--n") && has) n = argv[++i];
+        else if (!strcmp(a, "--q") && has) q = argv[++i];
+        else if (!strcmp(a, "--m") && has) m = argv[++i];
+        else if (!strcmp(a, "--bound") && has) B = argv[++i];
+        else if (!strcmp(a, "--norm") && has) norm = argv[++i];
+        else if (!strcmp(a, "--id") && has) id = argv[++i];
+        else if (!strcmp(a, "--attack") && has) {
+            attack = argv[++i];
+            if (strcmp(attack, "lattice") && strcmp(attack, "large_norm")) { fprintf(stderr, "--attack: lattice or large_norm\n"); return 2; }
+        }
+        else {
+            fprintf(stderr, "usage: %s sis [--json] [--cost-model MATZOV|ADPS16] [--corrected] [--attack lattice|large_norm]\n"
+                            "         [--n N --q Q --m M --bound B [--norm 2|oo] [--id NAME]] [< sis.jsonl]\n", argv[0]);
+            return 2;
+        }
+    }
+    static char given[12288], qdigits[8192];
+    bool from_args = n || q || m || B;
+    if (from_args) {
+        if (!n || !q || !m || !B || !modulus_digits(q, qdigits, sizeof qdigits)) {
+            fprintf(stderr, "need --n, --q, --m and --bound\n");
+            return 2;
+        }
+        snprintf(given, sizeof given, "{\"id\": \"%s\", \"n\": %s, \"q\": \"%s\", \"m\": %s, \"length_bound\": %s, \"norm\": \"%s\"}",
+                 id, n, qdigits, m, B, norm);
+    }
+    char *line = NULL;
+    size_t cap = 0;
+    int bad = 0;
+    for (int64_t lineno = 1;; lineno++) {
+        const char *text;
+        if (from_args) { if (lineno > 1) break; text = given; }
+        else { if (le_getline(&line, &cap, stdin) <= 0) break; text = line; if (*skip_ws(text) == 0) continue; }
+        le_sis_params p;
+        char pid[128];
+        if (!parse_sis(text, &p, pid, sizeof pid)) { fprintf(stderr, "line %" PRId64 ": cannot parse SIS parameters\n", lineno); bad = 1; continue; }
+        /* SIS.estimate(): lattice, plus large_norm for Euclidean instances with a bound above q */
+        const char *names[2];
+        int k = 0;
+        if (attack) names[k++] = attack;
+        else {
+            names[k++] = "lattice";
+            if (!p.infinity_norm && p.length_bound > p.q) names[k++] = "large_norm";
+        }
+        if (!json) printf("%s\n", pid);
+        for (int a = 0; a < k; a++) {
+            double t0 = now();
+            le_result r = !strcmp(names[a], "large_norm") ? le_sis_large_norm(&p, model) : le_sis_lattice(&p, model);
+            double dt = now() - t0;
+            if (json) {
+                print_result(pid, names[a], &r, dt);
+            } else if (r.status == LE_ERROR) {
+                printf("  %-10s :: failed: %s\n", names[a], r.error);
+            } else {
+                printf("  %-10s :: ", names[a]);
+                bool f = true;
+                put_human_log2("rop", r.cost.rop, &f);
+                put_human_log2("red", r.cost.red, &f);
+                put_human_log2("sieve", r.cost.sieve, &f);
+                if (!isnan(r.cost.delta)) { printf(", \u03b4: %.6f", r.cost.delta); }
+                put_human_long("\u03b2", r.cost.beta, &f);
+                put_human_long("\u03b7", r.cost.eta, &f);
+                put_human_long("\u03b6", r.cost.zeta, &f);
+                put_human_long("\u2113", r.cost.ell_q, &f);
+                put_human_long("d", r.cost.d, &f);
+                put_human_log2("prob", r.cost.prob, &f);
+                put_human_log2("\u21bb", r.cost.repetitions, &f);
+                printf("\n");
+            }
+        }
+        fflush(stdout);
+    }
+    free(line);
+    return bad;
+}
+
+int main(int argc, char **argv)
+{
+    if (argc > 1 && (!strcmp(argv[1], "--version") || !strcmp(argv[1], "version"))) {
+        printf("lest %s (reproduces malb/lattice-estimator@%s)\n", LEST_VERSION, LEST_REFERENCE_COMMIT);
+        return 0;
+    }
+    if (argc > 1 && !strcmp(argv[1], "estimate")) return estimate_main(argc, argv);
+    if (argc > 1 && !strcmp(argv[1], "sis")) return sis_main(argc, argv);
+    if (argc > 1 && !strcmp(argv[1], "ntru")) return ntru_main(argc, argv);
+    char attacks[256] = "usvp,bdd,dual,rough_usvp";
+    for (int i = 1; i < argc; i++) {
+        if (!strcmp(argv[i], "--corrected")) {
+            le_set_corrected(true);
+        } else if (!strcmp(argv[i], "--attacks") && i + 1 < argc) {
+            snprintf(attacks, sizeof attacks, "%s", argv[++i]);
+        } else {
+            fprintf(stderr, "usage: %s estimate [options]    LWE.estimate()\n"
+                            "       %s ntru [options]        NTRU.estimate()\n"
+                            "       %s sis [options]         SIS.estimate()\n"
+                            "       %s [--attacks usvp,bdd,...] < params.jsonl\n"
+                            "       %s --version\n"
+                            "Run a subcommand with --help for its options; see README.md.\n",
+                    argv[0], argv[0], argv[0], argv[0], argv[0]);
+            return 2;
+        }
+    }
+
+    char *line = NULL;
+    size_t cap = 0;
+    int64_t lineno = 0;
+    int bad = 0;
+    while (le_getline(&line, &cap, stdin) > 0) {
+        lineno++;
+        if (*skip_ws(line) == 0) continue;
+        le_params p;
+        char id[128];
+        if (!parse_params(line, &p, id, sizeof id)) {
+            fprintf(stderr, "line %" PRId64 ": cannot parse parameter set\n", lineno);
+            bad = 1;
+            continue;
+        }
+        /* like the reference harness, every attack sees the normalised instance */
+        bool normal = le_params_normalize(&p);
+        char list[256];
+        snprintf(list, sizeof list, "%s", attacks);
+        for (char *a = strtok(list, ","); a; a = strtok(NULL, ",")) {
+            double t0 = now();
+            le_result r;
+            if (normal) {
+                r = run_attack(a, &p);
+            } else {
+                memset(&r, 0, sizeof r);
+                r.status = LE_ERROR;
+                snprintf(r.error, sizeof r.error, "InsufficientSamplesError: m < 1");
+            }
+            print_result(id, a, &r, now() - t0);
+        }
+    }
+    free(line);
+    return bad;
+}

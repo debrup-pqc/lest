@@ -1,0 +1,13 @@
+build/
+build-*/
+reference/
+reproduce/
+__pycache__/
+*.pyc
+*.o
+*.exe
+*.obj
+.DS_Store
+.vscode/
+.idea/
+studies/corrected-vs-faithful/*.jsonl

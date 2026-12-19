@@ -1,0 +1,126 @@
+{"id": "Falcon1024_SKR", "n": 1024, "q": 12289, "m": 1024, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.866}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.866}, "ntru_type": "circulant"}
+{"id": "Falcon512_SKR", "n": 512, "q": 12289, "m": 512, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.0532}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.0532}, "ntru_type": "circulant"}
+{"id": "NTRUHPS2048509Enc", "n": 508, "q": 2048, "m": 508, "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "SparseTernary", "p": 127, "m": 127}, "ntru_type": "matrix"}
+{"id": "NTRUHPS2048677Enc", "n": 676, "q": 2048, "m": 676, "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "SparseTernary", "p": 127, "m": 127}, "ntru_type": "matrix"}
+{"id": "NTRUHPS4096821Enc", "n": 820, "q": 4096, "m": 820, "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "SparseTernary", "p": 255, "m": 255}, "ntru_type": "matrix"}
+{"id": "NTRUHRSS701Enc", "n": 700, "q": 8192, "m": 700, "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}, "ntru_type": "matrix"}
+{"id": "ntru30-0000", "n": 553, "q": 2589, "m": 553, "Xs": {"kind": "SparseTernary", "p": 11, "m": 11}, "Xe": {"kind": "Ternary"}, "ntru_type": "fixed"}
+{"id": "ntru30-0001", "n": 84, "q": 149, "m": 84, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0002", "n": 1075, "q": 3045, "m": 1075, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.768}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.768}, "ntru_type": "matrix"}
+{"id": "ntru30-0003", "n": 543, "q": 1923, "m": 543, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.203}, "Xe": {"kind": "CenteredBinomial", "eta": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0004", "n": 576, "q": 32768, "m": 576, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.813}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.813}, "ntru_type": "fixed"}
+{"id": "ntru30-0005", "n": 440, "q": 283, "m": 440, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.722}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.722}, "ntru_type": "fixed"}
+{"id": "ntru30-0006", "n": 69, "q": 93, "m": 69, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.97}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.97}, "ntru_type": "circulant"}
+{"id": "ntru30-0007", "n": 856, "q": 18379, "m": 856, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0008", "n": 699, "q": 8192, "m": 699, "Xs": {"kind": "SparseTernary", "p": 56, "m": 56}, "Xe": {"kind": "Ternary"}, "ntru_type": "fixed"}
+{"id": "ntru30-0009", "n": 739, "q": 625449, "m": 739, "Xs": {"kind": "SparseTernary", "p": 75, "m": 75}, "Xe": {"kind": "DiscreteGaussian", "stddev": 0.71}, "ntru_type": "matrix"}
+{"id": "ntru30-0010", "n": 149, "q": 321, "m": 149, "Xs": {"kind": "SparseTernary", "p": 18, "m": 18}, "Xe": {"kind": "CenteredBinomial", "eta": 4}, "ntru_type": "fixed"}
+{"id": "ntru30-0011", "n": 216, "q": 1024, "m": 216, "Xs": {"kind": "SparseTernary", "p": 12, "m": 12}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0012", "n": 597, "q": 339, "m": 597, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0013", "n": 801, "q": 2811085, "m": 801, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.472}, "Xe": {"kind": "Ternary"}, "ntru_type": "circulant"}
+{"id": "ntru30-0014", "n": 360, "q": 1065611, "m": 360, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "Ternary"}, "ntru_type": "circulant"}
+{"id": "ntru30-0015", "n": 115, "q": 128, "m": 115, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.457}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.457}, "ntru_type": "fixed"}
+{"id": "ntru30-0016", "n": 426, "q": 3289, "m": 426, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "fixed"}
+{"id": "ntru30-0017", "n": 211, "q": 74381, "m": 211, "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "CenteredBinomial", "eta": 2}, "ntru_type": "circulant"}
+{"id": "ntru30-0018", "n": 403, "q": 32768, "m": 403, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.589}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.589}, "ntru_type": "matrix"}
+{"id": "ntru30-0019", "n": 538, "q": 256, "m": 538, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.104}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.104}, "ntru_type": "matrix"}
+{"id": "ntru30-0020", "n": 334, "q": 109749, "m": 334, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0021", "n": 519, "q": 1048576, "m": 519, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "circulant"}
+{"id": "ntru30-0022", "n": 673, "q": 2097152, "m": 673, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0023", "n": 71, "q": 128, "m": 71, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "matrix"}
+{"id": "ntru30-0024", "n": 268, "q": 893, "m": 268, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.928}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.928}, "ntru_type": "circulant"}
+{"id": "ntru30-0025", "n": 970, "q": 109193, "m": 970, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0026", "n": 155, "q": 145, "m": 155, "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0027", "n": 164, "q": 327, "m": 164, "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "CenteredBinomial", "eta": 2}, "ntru_type": "circulant"}
+{"id": "ntru30-0028", "n": 69, "q": 128, "m": 69, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.255}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.255}, "ntru_type": "matrix"}
+{"id": "ntru30-0029", "n": 392, "q": 2048, "m": 392, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.211}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.211}, "ntru_type": "fixed"}
+{"id": "ntru30-0030", "n": 121, "q": 503, "m": 121, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0031", "n": 135, "q": 413, "m": 135, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.472}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.472}, "ntru_type": "fixed"}
+{"id": "ntru30-0032", "n": 76, "q": 19101, "m": 76, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.67}, "ntru_type": "circulant"}
+{"id": "ntru30-0033", "n": 1059, "q": 8192, "m": 1059, "Xs": {"kind": "SparseTernary", "p": 84, "m": 84}, "Xe": {"kind": "Ternary"}, "ntru_type": "circulant"}
+{"id": "ntru30-0034", "n": 587, "q": 145, "m": 587, "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 4}, "ntru_type": "fixed"}
+{"id": "ntru30-0035", "n": 256, "q": 171, "m": 256, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0036", "n": 239, "q": 19075, "m": 239, "Xs": {"kind": "SparseTernary", "p": 9, "m": 9}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.438}, "ntru_type": "matrix"}
+{"id": "ntru30-0037", "n": 720, "q": 1011231, "m": 720, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.587}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.587}, "ntru_type": "matrix"}
+{"id": "ntru30-0038", "n": 653, "q": 262144, "m": 653, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 2}, "ntru_type": "fixed"}
+{"id": "ntru30-0039", "n": 826, "q": 989, "m": 826, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "matrix"}
+{"id": "ntru30-0040", "n": 666, "q": 4096, "m": 666, "Xs": {"kind": "DiscreteGaussian", "stddev": 0.967}, "Xe": {"kind": "DiscreteGaussian", "stddev": 0.967}, "ntru_type": "circulant"}
+{"id": "ntru30-0041", "n": 767, "q": 7618721, "m": 767, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.285}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.285}, "ntru_type": "matrix"}
+{"id": "ntru30-0042", "n": 1039, "q": 3424035, "m": 1039, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.577}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.577}, "ntru_type": "matrix"}
+{"id": "ntru30-0043", "n": 444, "q": 524288, "m": 444, "Xs": {"kind": "SparseTernary", "p": 30, "m": 30}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.512}, "ntru_type": "circulant"}
+{"id": "ntru30-0044", "n": 593, "q": 889, "m": 593, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0045", "n": 302, "q": 128, "m": 302, "Xs": {"kind": "SparseTernary", "p": 31, "m": 31}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0046", "n": 1024, "q": 1799, "m": 1024, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.032}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0047", "n": 360, "q": 2048, "m": 360, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0048", "n": 131, "q": 65536, "m": 131, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "CenteredBinomial", "eta": 4}, "ntru_type": "matrix"}
+{"id": "ntru30-0049", "n": 321, "q": 2048, "m": 321, "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0050", "n": 230, "q": 283, "m": 230, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.622}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.622}, "ntru_type": "circulant"}
+{"id": "ntru30-0051", "n": 349, "q": 13095, "m": 349, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.576}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.966}, "ntru_type": "matrix"}
+{"id": "ntru30-0052", "n": 696, "q": 1485, "m": 696, "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "CenteredBinomial", "eta": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0053", "n": 1051, "q": 16384, "m": 1051, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.393}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.393}, "ntru_type": "matrix"}
+{"id": "ntru30-0054", "n": 304, "q": 32768, "m": 304, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.997}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.997}, "ntru_type": "fixed"}
+{"id": "ntru30-0055", "n": 195, "q": 256, "m": 195, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.602}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.602}, "ntru_type": "fixed"}
+{"id": "ntru30-0056", "n": 591, "q": 8192, "m": 591, "Xs": {"kind": "SparseTernary", "p": 18, "m": 18}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.778}, "ntru_type": "fixed"}
+{"id": "ntru30-0057", "n": 488, "q": 401, "m": 488, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "circulant"}
+{"id": "ntru30-0058", "n": 280, "q": 49887, "m": 280, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0059", "n": 215, "q": 251, "m": 215, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0060", "n": 92, "q": 512, "m": 92, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.655}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.655}, "ntru_type": "circulant"}
+{"id": "ntru30-0061", "n": 270, "q": 1024, "m": 270, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0062", "n": 95, "q": 141, "m": 95, "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "CenteredBinomial", "eta": 2}, "ntru_type": "matrix"}
+{"id": "ntru30-0063", "n": 228, "q": 2449, "m": 228, "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 4}, "ntru_type": "circulant"}
+{"id": "ntru30-0064", "n": 497, "q": 128, "m": 497, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "matrix"}
+{"id": "ntru30-0065", "n": 565, "q": 32559, "m": 565, "Xs": {"kind": "SparseTernary", "p": 20, "m": 20}, "Xe": {"kind": "CenteredBinomial", "eta": 4}, "ntru_type": "matrix"}
+{"id": "ntru30-0066", "n": 170, "q": 256, "m": 170, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.848}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.848}, "ntru_type": "circulant"}
+{"id": "ntru30-0067", "n": 352, "q": 256, "m": 352, "Xs": {"kind": "SparseTernary", "p": 37, "m": 37}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.933}, "ntru_type": "matrix"}
+{"id": "ntru30-0068", "n": 670, "q": 484275, "m": 670, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.959}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0069", "n": 538, "q": 109827, "m": 538, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.432}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0070", "n": 710, "q": 4709, "m": 710, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.152}, "ntru_type": "fixed"}
+{"id": "ntru30-0071", "n": 136, "q": 512, "m": 136, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0072", "n": 824, "q": 1819711, "m": 824, "Xs": {"kind": "SparseTernary", "p": 103, "m": 103}, "Xe": {"kind": "CenteredBinomial", "eta": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0073", "n": 191, "q": 795, "m": 191, "Xs": {"kind": "SparseTernary", "p": 17, "m": 17}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.107}, "ntru_type": "fixed"}
+{"id": "ntru30-0074", "n": 836, "q": 2097152, "m": 836, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0075", "n": 145, "q": 269, "m": 145, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.417}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.417}, "ntru_type": "fixed"}
+{"id": "ntru30-0076", "n": 985, "q": 35631, "m": 985, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "matrix"}
+{"id": "ntru30-0077", "n": 763, "q": 3433, "m": 763, "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "Ternary"}, "ntru_type": "matrix"}
+{"id": "ntru30-0078", "n": 282, "q": 1789, "m": 282, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.626}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.626}, "ntru_type": "circulant"}
+{"id": "ntru30-0079", "n": 444, "q": 524288, "m": 444, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.879}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.879}, "ntru_type": "matrix"}
+{"id": "ntru30-0080", "n": 967, "q": 1048576, "m": 967, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0081", "n": 208, "q": 4096, "m": 208, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.638}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.638}, "ntru_type": "fixed"}
+{"id": "ntru30-0082", "n": 144, "q": 256, "m": 144, "Xs": {"kind": "SparseTernary", "p": 13, "m": 13}, "Xe": {"kind": "CenteredBinomial", "eta": 2}, "ntru_type": "matrix"}
+{"id": "ntru30-0083", "n": 133, "q": 34083, "m": 133, "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "CenteredBinomial", "eta": 2}, "ntru_type": "matrix"}
+{"id": "ntru30-0084", "n": 177, "q": 65536, "m": 177, "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 4}, "ntru_type": "circulant"}
+{"id": "ntru30-0085", "n": 168, "q": 32768, "m": 168, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.734}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0086", "n": 146, "q": 2313, "m": 146, "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.76}, "ntru_type": "fixed"}
+{"id": "ntru30-0087", "n": 722, "q": 111153, "m": 722, "Xs": {"kind": "SparseTernary", "p": 82, "m": 82}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.337}, "ntru_type": "matrix"}
+{"id": "ntru30-0088", "n": 107, "q": 131, "m": 107, "Xs": {"kind": "SparseTernary", "p": 9, "m": 9}, "Xe": {"kind": "DiscreteGaussian", "stddev": 0.839}, "ntru_type": "matrix"}
+{"id": "ntru30-0089", "n": 442, "q": 623, "m": 442, "Xs": {"kind": "SparseTernary", "p": 17, "m": 17}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.983}, "ntru_type": "matrix"}
+{"id": "ntru30-0090", "n": 93, "q": 5999, "m": 93, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0091", "n": 585, "q": 4096, "m": 585, "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "CenteredBinomial", "eta": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0092", "n": 687, "q": 8601, "m": 687, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0093", "n": 77, "q": 128, "m": 77, "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "CenteredBinomial", "eta": 1}, "ntru_type": "fixed"}
+{"id": "ntru30-0094", "n": 584, "q": 566843, "m": 584, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.276}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.276}, "ntru_type": "matrix"}
+{"id": "ntru30-0095", "n": 215, "q": 128, "m": 215, "Xs": {"kind": "SparseTernary", "p": 19, "m": 19}, "Xe": {"kind": "CenteredBinomial", "eta": 2}, "ntru_type": "matrix"}
+{"id": "ntru30-0096", "n": 817, "q": 132561, "m": 817, "Xs": {"kind": "SparseTernary", "p": 73, "m": 73}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.026}, "ntru_type": "matrix"}
+{"id": "ntru30-0097", "n": 417, "q": 370209, "m": 417, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "fixed"}
+{"id": "ntru30-0098", "n": 584, "q": 1024, "m": 584, "Xs": {"kind": "SparseTernary", "p": 60, "m": 60}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0099", "n": 210, "q": 1024, "m": 210, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "circulant"}
+{"id": "ntru30-0100", "n": 137, "q": 128, "m": 137, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0101", "n": 503, "q": 3277, "m": 503, "Xs": {"kind": "SparseTernary", "p": 40, "m": 40}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0102", "n": 428, "q": 4096, "m": 428, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.475}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.475}, "ntru_type": "matrix"}
+{"id": "ntru30-0103", "n": 162, "q": 256, "m": 162, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "circulant"}
+{"id": "ntru30-0104", "n": 1007, "q": 19949, "m": 1007, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0105", "n": 714, "q": 955561, "m": 714, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0106", "n": 296, "q": 1024, "m": 296, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.554}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.554}, "ntru_type": "circulant"}
+{"id": "ntru30-0107", "n": 640, "q": 427, "m": 640, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.987}, "Xe": {"kind": "Ternary"}, "ntru_type": "fixed"}
+{"id": "ntru30-0108", "n": 971, "q": 1024, "m": 971, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.572}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.572}, "ntru_type": "matrix"}
+{"id": "ntru30-0109", "n": 1039, "q": 637, "m": 1039, "Xs": {"kind": "DiscreteGaussian", "stddev": 0.622}, "Xe": {"kind": "DiscreteGaussian", "stddev": 0.622}, "ntru_type": "fixed"}
+{"id": "ntru30-0110", "n": 209, "q": 140809, "m": 209, "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "CenteredBinomial", "eta": 2}, "ntru_type": "matrix"}
+{"id": "ntru30-0111", "n": 303, "q": 262144, "m": 303, "Xs": {"kind": "DiscreteGaussian", "stddev": 0.891}, "Xe": {"kind": "CenteredBinomial", "eta": 3}, "ntru_type": "fixed"}
+{"id": "ntru30-0112", "n": 189, "q": 1024, "m": 189, "Xs": {"kind": "UniformMod", "q": 3}, "Xe": {"kind": "UniformMod", "q": 3}, "ntru_type": "matrix"}
+{"id": "ntru30-0113", "n": 217, "q": 2048, "m": 217, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.002}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.002}, "ntru_type": "fixed"}
+{"id": "ntru30-0114", "n": 692, "q": 183, "m": 692, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Ternary"}, "ntru_type": "circulant"}
+{"id": "ntru30-0115", "n": 206, "q": 777, "m": 206, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.877}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.877}, "ntru_type": "fixed"}
+{"id": "ntru30-0116", "n": 169, "q": 177, "m": 169, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.003}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.003}, "ntru_type": "fixed"}
+{"id": "ntru30-0117", "n": 140, "q": 459, "m": 140, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.616}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.616}, "ntru_type": "matrix"}
+{"id": "ntru30-0118", "n": 199, "q": 512, "m": 199, "Xs": {"kind": "SparseTernary", "p": 21, "m": 21}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.635}, "ntru_type": "matrix"}
+{"id": "ntru30-0119", "n": 123, "q": 19711, "m": 123, "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "CenteredBinomial", "eta": 3}, "ntru_type": "matrix"}

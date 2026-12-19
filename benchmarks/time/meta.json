@@ -1,0 +1,11 @@
+{
+ "started_utc": "2026-10-03T11:46:04+00:00",
+ "machine": "macOS-15.7.4-arm64-arm-64bit-Mach-O",
+ "cpu": "Apple M4",
+ "sage": "SageMath version 10.7, Release Date: 2025-08-09",
+ "lest_commit": "6d13096e2ee42b26ef3a2bc7737dc33ec2f041c2",
+ "reference_commit": "53da5982597709ba0fdf94ea37a84d822310fd84",
+ "limit_s": 600,
+ "protocol": "\nBenchmark: the C estimator against the reference, one run at a time on an otherwise idle machine.\n\nTwo baselines for the reference:\n  orig  the pinned reference as is;\n  lazy  the same with the debug-log formatting in util.local_minimum_base.update and\n        util.early_abort_range.update guarded (profiling found it costs up to 2.9x). The output\n        must be identical; we check it. Speedups should be quoted against this baseline.\n\nEach reference run is a fresh process (no warm caches); its time is measured inside the process\naround the attack call, so Sage's start-up is excluded. Attacks under 20 s are repeated 3 times\n(best is reported, with all runs kept); slower ones run once. `lest` is run 20 times per\n(set, attack), also timed internally.\n\nUsage:  sage -python scripts/benchmark.py [--limit 600]\nWrites: benchmarks/time/results.jsonl (resumable), benchmarks/time/meta.json\n",
+ "finished_utc": "2026-10-03T13:08:45+00:00"
+}

@@ -1,0 +1,531 @@
+{
+ "lwe": {
+  "sets": 4854,
+  "per_attack": {
+   "bkw": {
+    "changed": 1966,
+    "same (not ok)": 978,
+    "status changed": 125,
+    "unchanged": 1785
+   },
+   "usvp": {
+    "unchanged": 4854
+   },
+   "bdd": {
+    "unchanged": 4853,
+    "status changed": 1
+   },
+   "bdd_hybrid": {
+    "unchanged": 4848,
+    "changed": 6
+   },
+   "bdd_mitm_hybrid": {
+    "unchanged": 4802,
+    "status changed": 4,
+    "changed": 48
+   },
+   "dual": {
+    "unchanged": 4452,
+    "changed": 401,
+    "same (not ok)": 1
+   },
+   "dual_hybrid": {
+    "unchanged": 3622,
+    "changed": 1231,
+    "same (not ok)": 1
+   }
+  },
+  "delta_bits_when_changed": {
+   "bkw": {
+    "count": 1966,
+    "min": -37.84828117023227,
+    "median": -2.5433020908849358e-05,
+    "max": 30.590171006884205
+   },
+   "dual_hybrid": {
+    "count": 1231,
+    "min": 1.002073290123917e-06,
+    "median": 9.45140022281521e-05,
+    "max": 0.002449757285234
+   },
+   "bdd_hybrid": {
+    "count": 6,
+    "min": -29.889414882637624,
+    "median": 7.11119913745506e-05,
+    "max": 0.01009556129103828
+   },
+   "dual": {
+    "count": 401,
+    "min": -0.5420233645930921,
+    "median": -0.19942720763697253,
+    "max": 0.35558383570287333
+   },
+   "bdd_mitm_hybrid": {
+    "count": 48,
+    "min": -89.03203897185807,
+    "median": -0.27826536735233276,
+    "max": 0.7212443013312253
+   }
+  },
+  "status_changes": {
+   "bkw": [
+    [
+     "anchor-SEAL22_16384",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00146",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00596",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00716",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00806",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00996",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-01156",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-01256",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-01296",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-01506",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-01966",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-01996",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-02066",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-02216",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00177",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00307",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00717",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-00997",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-01097",
+     "error",
+     "inf"
+    ],
+    [
+     "fhe-01167",
+     "error",
+     "inf"
+    ]
+   ],
+   "bdd_mitm_hybrid": [
+    [
+     "fhe-01456",
+     "error",
+     "ok"
+    ],
+    [
+     "fhe-01687",
+     "error",
+     "ok"
+    ],
+    [
+     "fhe-01263",
+     "error",
+     "ok"
+    ],
+    [
+     "fhe-00365",
+     "error",
+     "ok"
+    ]
+   ],
+   "bdd": [
+    [
+     "anchor-HESv2_131072_128_ternary",
+     "inf",
+     "ok"
+    ]
+   ]
+  },
+  "min_security_changed": {
+   "count": 1849,
+   "min": -0.3075853235832824,
+   "median": 5.647190448598849e-07,
+   "max": 0.25417723025145733
+  },
+  "largest_min_changes": [
+   [
+    -0.3075853235832824,
+    "tfhe-01222"
+   ],
+   [
+    0.25417723025145733,
+    "tfhe-01178"
+   ],
+   [
+    0.23462599556637542,
+    "tfhe-00750"
+   ],
+   [
+    -0.22195906599159798,
+    "anchor-HESv2_131072_128_ternary"
+   ],
+   [
+    -0.21980615455225916,
+    "tfhe-00382"
+   ],
+   [
+    -0.1574210720210658,
+    "tfhe-00035"
+   ],
+   [
+    -0.11052879388097381,
+    "tfhe-01272"
+   ],
+   [
+    -0.10330492509217493,
+    "tfhe-01021"
+   ],
+   [
+    0.10141673880377766,
+    "tfhe-00102"
+   ],
+   [
+    -0.07085911778148102,
+    "tfhe-00894"
+   ]
+  ],
+  "cheapest_attack_changed": 1,
+  "level_crossings": [
+   {
+    "id": "tfhe-01209",
+    "level": 256,
+    "faithful": 255.99856403594464,
+    "corrected": 256.0002691872794
+   },
+   {
+    "id": "anchor-HESv2_131072_128_ternary",
+    "level": 128,
+    "faithful": 128.08830137433833,
+    "corrected": 127.86634230834673
+   }
+  ]
+ },
+ "heldout": {
+  "sets": 400,
+  "per_attack": {
+   "bkw": {
+    "changed": 268,
+    "unchanged": 122,
+    "same (not ok)": 10
+   },
+   "usvp": {
+    "unchanged": 395,
+    "same (not ok)": 5
+   },
+   "bdd": {
+    "unchanged": 398,
+    "same (not ok)": 2
+   },
+   "bdd_hybrid": {
+    "unchanged": 398,
+    "same (not ok)": 2
+   },
+   "bdd_mitm_hybrid": {
+    "unchanged": 391,
+    "changed": 4,
+    "status changed": 5
+   },
+   "dual": {
+    "unchanged": 362,
+    "changed": 31,
+    "same (not ok)": 7
+   },
+   "dual_hybrid": {
+    "unchanged": 323,
+    "changed": 72,
+    "same (not ok)": 5
+   }
+  },
+  "delta_bits_when_changed": {
+   "bkw": {
+    "count": 268,
+    "min": -1.9034186559949546,
+    "median": -3.564136534350837e-06,
+    "max": 1.1720570674426654
+   },
+   "dual_hybrid": {
+    "count": 72,
+    "min": 1.0115833646295869e-06,
+    "median": 6.0025299433164037e-05,
+    "max": 0.0010321195484834789
+   },
+   "dual": {
+    "count": 31,
+    "min": -0.38778813798083434,
+    "median": -0.14540762295172271,
+    "max": 0.3625410598299368
+   },
+   "bdd_mitm_hybrid": {
+    "count": 4,
+    "min": -4.839199262478289,
+    "median": 2.6168107846262103,
+    "max": 2.840241656539959
+   }
+  },
+  "status_changes": {
+   "bdd_mitm_hybrid": [
+    [
+     "held-0222",
+     "error",
+     "inf"
+    ],
+    [
+     "held-0377",
+     "error",
+     "inf"
+    ],
+    [
+     "held-0268",
+     "error",
+     "ok"
+    ],
+    [
+     "held-0378",
+     "error",
+     "ok"
+    ],
+    [
+     "held-0249",
+     "error",
+     "ok"
+    ]
+   ]
+  },
+  "min_security_changed": {
+   "count": 139,
+   "min": -0.16744372070269264,
+   "median": 2.3360028933439025e-07,
+   "max": 2.840241656539959
+  },
+  "largest_min_changes": [
+   [
+    2.840241656539959,
+    "held-0271"
+   ],
+   [
+    0.6248594740419833,
+    "held-0254"
+   ],
+   [
+    -0.16744372070269264,
+    "held-0336"
+   ],
+   [
+    -0.12299351686300497,
+    "held-0102"
+   ],
+   [
+    -0.12009496648815343,
+    "held-0099"
+   ],
+   [
+    -0.10152289405174031,
+    "held-0142"
+   ],
+   [
+    -0.10081489770698226,
+    "held-0066"
+   ],
+   [
+    -0.09877440802483761,
+    "held-0184"
+   ],
+   [
+    0.08928220949249521,
+    "held-0077"
+   ],
+   [
+    0.07292509920628731,
+    "held-0083"
+   ]
+  ],
+  "cheapest_attack_changed": 1,
+  "level_crossings": []
+ },
+ "heldout2": {
+  "sets": 400,
+  "per_attack": {
+   "bkw": {
+    "changed": 263,
+    "unchanged": 133,
+    "same (not ok)": 4
+   },
+   "usvp": {
+    "unchanged": 398,
+    "same (not ok)": 2
+   },
+   "bdd": {
+    "unchanged": 399,
+    "same (not ok)": 1
+   },
+   "bdd_hybrid": {
+    "unchanged": 399,
+    "same (not ok)": 1
+   },
+   "bdd_mitm_hybrid": {
+    "unchanged": 396,
+    "changed": 3,
+    "status changed": 1
+   },
+   "dual": {
+    "unchanged": 361,
+    "changed": 38,
+    "same (not ok)": 1
+   },
+   "dual_hybrid": {
+    "unchanged": 311,
+    "changed": 88,
+    "same (not ok)": 1
+   }
+  },
+  "delta_bits_when_changed": {
+   "bkw": {
+    "count": 263,
+    "min": -1.8278159551459225,
+    "median": -1.5139751695869563e-05,
+    "max": 0.9028113660401687
+   },
+   "bdd_mitm_hybrid": {
+    "count": 3,
+    "min": -4.778882311404978,
+    "median": 3.1628186923105375,
+    "max": 4.9730704043916205
+   },
+   "dual_hybrid": {
+    "count": 88,
+    "min": -1.3018623405969265e-06,
+    "median": 5.418684988001132e-05,
+    "max": 0.001431276017314076
+   },
+   "dual": {
+    "count": 38,
+    "min": -0.580929005749482,
+    "median": -0.2866951689749726,
+    "max": 0.288371055074208
+   }
+  },
+  "status_changes": {
+   "bdd_mitm_hybrid": [
+    [
+     "held-0219",
+     "error",
+     "ok"
+    ]
+   ]
+  },
+  "min_security_changed": {
+   "count": 141,
+   "min": -0.24848663428807072,
+   "median": 4.23953295580759e-07,
+   "max": 4.9730704043916205
+  },
+  "largest_min_changes": [
+   [
+    4.9730704043916205,
+    "held-0081"
+   ],
+   [
+    -0.24848663428807072,
+    "held-0327"
+   ],
+   [
+    -0.08449575264066311,
+    "held-0224"
+   ],
+   [
+    0.05960979008094114,
+    "held-0261"
+   ],
+   [
+    0.0506953057746955,
+    "held-0036"
+   ],
+   [
+    -0.013666412284038643,
+    "held-0210"
+   ],
+   [
+    0.008657799088098272,
+    "held-0360"
+   ],
+   [
+    0.003916406458159827,
+    "held-0146"
+   ],
+   [
+    -0.0025059423781783607,
+    "held-0399"
+   ],
+   [
+    0.0019736030044441577,
+    "held-0041"
+   ]
+  ],
+  "cheapest_attack_changed": 0,
+  "level_crossings": []
+ }
+}

@@ -1,0 +1,21 @@
+{"kind": "baseline", "set": "-", "impl": "sage baseline", "rss_mb": 299.109375, "wall_s": 5.003509998321533, "rc": 0}
+{"kind": "LWE", "set": "anchor-Kyber512", "impl": "lest", "rss_mb": 1.921875, "wall_s": 0.07271385192871094, "rc": 0}
+{"kind": "LWE", "set": "anchor-Kyber512", "impl": "reference", "rss_mb": 338.9375, "wall_s": 95.76581501960754, "rc": 0}
+{"kind": "LWE", "set": "anchor-Kyber1024", "impl": "lest", "rss_mb": 2.546875, "wall_s": 0.15748095512390137, "rc": 0}
+{"kind": "LWE", "set": "anchor-Kyber1024", "impl": "reference", "rss_mb": 420.328125, "wall_s": 235.2066957950592, "rc": 0}
+{"kind": "LWE", "set": "anchor-TFHE630", "impl": "lest", "rss_mb": 2.03125, "wall_s": 0.11866426467895508, "rc": 0}
+{"kind": "LWE", "set": "anchor-TFHE630", "impl": "reference", "rss_mb": 397.59375, "wall_s": 158.78041315078735, "rc": 0}
+{"kind": "LWE", "set": "anchor-HESv111024128ternary", "impl": "lest", "rss_mb": 1.875, "wall_s": 0.08717203140258789, "rc": 0}
+{"kind": "LWE", "set": "anchor-HESv111024128ternary", "impl": "reference", "rss_mb": 449.59375, "wall_s": 149.29897904396057, "rc": 0}
+{"kind": "LWE", "set": "anchor-HElib120_4096", "impl": "lest", "rss_mb": 3.78125, "wall_s": 1.2955589294433594, "rc": 0}
+{"kind": "LWE", "set": "anchor-HESv2_8192_128_ternary", "impl": "lest", "rss_mb": 5.6875, "wall_s": 4.759660959243774, "rc": 0}
+{"kind": "LWE", "set": "anchor-HESv2_16384_128_ternary", "impl": "lest", "rss_mb": 7.9375, "wall_s": 18.701308012008667, "rc": 0}
+{"kind": "LWE", "set": "anchor-HESv2_32768_128_ternary", "impl": "lest", "rss_mb": 6.578125, "wall_s": 35.819814920425415, "rc": 0}
+{"kind": "NTRU", "set": "NTRUHRSS701", "impl": "lest", "rss_mb": 2.09375, "wall_s": 0.14940595626831055, "rc": 0}
+{"kind": "NTRU", "set": "NTRUHRSS701", "impl": "reference", "rss_mb": 458.5625, "wall_s": 233.3445611000061, "rc": 0}
+{"kind": "NTRU", "set": "Falcon512_SKR", "impl": "lest", "rss_mb": 1.84375, "wall_s": 0.11057209968566895, "rc": 0}
+{"kind": "NTRU", "set": "Falcon512_SKR", "impl": "reference", "rss_mb": 416.734375, "wall_s": 114.56386208534241, "rc": 0}
+{"kind": "SIS", "set": "Dilithium2_MSIS_WkUnf", "impl": "lest", "rss_mb": 1.28125, "wall_s": 0.007125139236450195, "rc": 0}
+{"kind": "SIS", "set": "Dilithium2_MSIS_WkUnf", "impl": "reference", "rss_mb": 307.796875, "wall_s": 6.365236043930054, "rc": 0}
+{"kind": "SIS", "set": "large_norm_example", "impl": "lest", "rss_mb": 1.328125, "wall_s": 0.007663726806640625, "rc": 0}
+{"kind": "SIS", "set": "large_norm_example", "impl": "reference", "rss_mb": 298.28125, "wall_s": 4.85331916809082, "rc": 0}

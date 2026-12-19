@@ -1,0 +1,49 @@
+# Build lest, run the unit tests and every comparison with the reference datasets in the
+# repository (no Sage needed: the reference values are committed).
+name: ci
+on: [push, pull_request]
+
+jobs:
+  unix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, cc: gcc }
+          - { os: ubuntu-latest, cc: clang }
+          - { os: ubuntu-24.04-arm, cc: gcc }
+          - { os: macos-latest, cc: clang }
+    runs-on: ${{ matrix.os }}
+    name: ${{ matrix.os }} / ${{ matrix.cc }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: make CC=${{ matrix.cc }}
+      - run: make CC=${{ matrix.cc }} check-all
+
+  windows-msvc:
+    runs-on: windows-latest
+    name: windows / msvc
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build-cmake
+      - run: cmake --build build-cmake --config Release
+      - run: ctest --test-dir build-cmake -C Release --output-on-failure
+      - name: comparisons with the reference
+        shell: bash
+        run: python tools/check_all.py --lest build-cmake/Release/lest.exe
+
+  windows-mingw:
+    runs-on: windows-latest
+    name: windows / mingw-w64 gcc
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          install: make mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-python
+      - run: make
+      - run: make test
+      - run: python tools/check_all.py --lest build/lest.exe

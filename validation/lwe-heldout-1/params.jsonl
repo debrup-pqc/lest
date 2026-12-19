@@ -1,0 +1,400 @@
+{"id": "held-0000", "family": "heldout", "n": 320, "q": 2149, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.684}}
+{"id": "held-0001", "family": "heldout", "n": 2250, "q": 90373296342942587, "m": 4500, "Xs": {"kind": "SparseTernary", "p": 119, "m": 198}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0002", "family": "heldout", "n": 1544, "q": 242704071977, "m": "oo", "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.285}}
+{"id": "held-0003", "family": "heldout", "n": 1625, "q": 804861662140443, "m": 3250, "Xs": {"kind": "SparseTernary", "p": 181, "m": 124}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.32}}
+{"id": "held-0004", "family": "heldout", "n": 1111, "q": 67108864, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 29, "m": 7}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.738}}
+{"id": "held-0005", "family": "heldout", "n": 1560, "q": 13644623441184778070, "m": 3120, "Xs": {"kind": "SparseTernary", "p": 291, "m": 29}, "Xe": {"kind": "CenteredBinomial", "eta": 2}}
+{"id": "held-0006", "family": "heldout", "n": 284, "q": 780299, "m": 568, "Xs": {"kind": "SparseTernary", "p": 29, "m": 10}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.79}}
+{"id": "held-0007", "family": "heldout", "n": 551, "q": 1023, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.679}}
+{"id": "held-0008", "family": "heldout", "n": 412, "q": 8079, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.773}}
+{"id": "held-0009", "family": "heldout", "n": 1907, "q": 18014398509481984, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 6}}
+{"id": "held-0010", "family": "heldout", "n": 920, "q": 863182, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 2}}
+{"id": "held-0011", "family": "heldout", "n": 2325, "q": 274877906944, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0012", "family": "heldout", "n": 632, "q": 764217, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}}
+{"id": "held-0013", "family": "heldout", "n": 1318, "q": 22519, "m": 2273, "Xs": {"kind": "SparseTernary", "p": 143, "m": 1}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0014", "family": "heldout", "n": 219, "q": 204058, "m": "oo", "Xs": {"kind": "Uniform", "a": -4, "b": 5}, "Xe": {"kind": "CenteredBinomial", "eta": 6}}
+{"id": "held-0015", "family": "heldout", "n": 545, "q": 7491911, "m": 545, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 5}}
+{"id": "held-0016", "family": "heldout", "n": 2179, "q": 33946937433786424129058122, "m": "oo", "Xs": {"kind": "Uniform", "a": -3, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.922}}
+{"id": "held-0017", "family": "heldout", "n": 1926, "q": 1437372479636342849, "m": "oo", "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.009}}
+{"id": "held-0018", "family": "heldout", "n": 1205, "q": 1569, "m": "oo", "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "TUniform", "b": 3}}
+{"id": "held-0019", "family": "heldout", "n": 865, "q": 741853, "m": 1376, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0020", "family": "heldout", "n": 853, "q": 509871, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.563}}
+{"id": "held-0021", "family": "heldout", "n": 539, "q": 11155, "m": 983, "Xs": {"kind": "SparseTernary", "p": 31, "m": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.26}}
+{"id": "held-0022", "family": "heldout", "n": 223, "q": 407683, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.705}}
+{"id": "held-0023", "family": "heldout", "n": 424, "q": 121851, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.794}}
+{"id": "held-0024", "family": "heldout", "n": 2803, "q": 1230747983409659, "m": 5606, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0025", "family": "heldout", "n": 437, "q": 2126, "m": 244, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0026", "family": "heldout", "n": 1831, "q": 26762349429995299751918, "m": 3662, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.553}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0027", "family": "heldout", "n": 2168, "q": 3137538846963811645127587, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 3.161}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0028", "family": "heldout", "n": 2247, "q": 18889465931478580854784, "m": 4494, "Xs": {"kind": "SparseTernary", "p": 186, "m": 174}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.661}}
+{"id": "held-0029", "family": "heldout", "n": 2928, "q": 2788022800994847, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 80, "m": 51}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.213}}
+{"id": "held-0030", "family": "heldout", "n": 883, "q": 507855, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.711}}
+{"id": "held-0031", "family": "heldout", "n": 568, "q": 1028407, "m": 568, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.42}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}}
+{"id": "held-0032", "family": "heldout", "n": 2930, "q": 126947716544490615825, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0033", "family": "heldout", "n": 2133, "q": 3624809543768150378647, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.641}}
+{"id": "held-0034", "family": "heldout", "n": 2891, "q": 13172687668783988562084929393182, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 273, "m": 139}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.276}}
+{"id": "held-0035", "family": "heldout", "n": 2249, "q": 188590575116045494659, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.937}}
+{"id": "held-0036", "family": "heldout", "n": 1402, "q": 220140055, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 2}}
+{"id": "held-0037", "family": "heldout", "n": 1319, "q": 8796093022208, "m": 2638, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.878}}
+{"id": "held-0038", "family": "heldout", "n": 1542, "q": 1613860373, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0039", "family": "heldout", "n": 2526, "q": 60787864080543061776924119, "m": 2526, "Xs": {"kind": "SparseTernary", "p": 440, "m": 62}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.692}}
+{"id": "held-0040", "family": "heldout", "n": 417, "q": 2238, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 48, "m": 10}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0041", "family": "heldout", "n": 1056, "q": 300517, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 127, "m": 30}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.016}}
+{"id": "held-0042", "family": "heldout", "n": 2477, "q": 5214561524948474835014353595569, "m": "oo", "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.833}}
+{"id": "held-0043", "family": "heldout", "n": 2762, "q": 307384877786367501905019773061317, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 370, "m": 230}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.026}}
+{"id": "held-0044", "family": "heldout", "n": 943, "q": 31197, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "TUniform", "b": 2}}
+{"id": "held-0045", "family": "heldout", "n": 1491, "q": 408787838, "m": 2982, "Xs": {"kind": "SparseTernary", "p": 211, "m": 141}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.782}}
+{"id": "held-0046", "family": "heldout", "n": 1156, "q": 8388608, "m": 1156, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0047", "family": "heldout", "n": 865, "q": 1214709, "m": 1361, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.792}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0048", "family": "heldout", "n": 786, "q": 32768, "m": 786, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.673}}
+{"id": "held-0049", "family": "heldout", "n": 481, "q": 2048, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0050", "family": "heldout", "n": 637, "q": 1287, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.076}}
+{"id": "held-0051", "family": "heldout", "n": 2541, "q": 827144371366110, "m": 4748, "Xs": {"kind": "SparseTernary", "p": 367, "m": 8}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.931}}
+{"id": "held-0052", "family": "heldout", "n": 2945, "q": 2134142547136094013006682511213347009, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.396}}
+{"id": "held-0053", "family": "heldout", "n": 1666, "q": 487729033, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 2.296}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.911}}
+{"id": "held-0054", "family": "heldout", "n": 1192, "q": 140737488355328, "m": 1192, "Xs": {"kind": "SparseTernary", "p": 78, "m": 101}, "Xe": {"kind": "TUniform", "b": 3}}
+{"id": "held-0055", "family": "heldout", "n": 2275, "q": 3893207307642152514108649, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.769}}
+{"id": "held-0056", "family": "heldout", "n": 2125, "q": 4942786122231060208161, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 263, "m": 119}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.87}}
+{"id": "held-0057", "family": "heldout", "n": 609, "q": 16777216, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.89}}
+{"id": "held-0058", "family": "heldout", "n": 1365, "q": 16573, "m": 2730, "Xs": {"kind": "SparseTernary", "p": 66, "m": 84}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}}
+{"id": "held-0059", "family": "heldout", "n": 1485, "q": 2094220755821539799, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.055}}
+{"id": "held-0060", "family": "heldout", "n": 1023, "q": 8192, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 4}}
+{"id": "held-0061", "family": "heldout", "n": 2630, "q": 1130540869265809754, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 4.973}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0062", "family": "heldout", "n": 1322, "q": 547, "m": "oo", "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0063", "family": "heldout", "n": 1342, "q": 1073741824, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 4.732}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.604}}
+{"id": "held-0064", "family": "heldout", "n": 2232, "q": 106884529177, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.86}}
+{"id": "held-0065", "family": "heldout", "n": 1305, "q": 37397053972714, "m": 2610, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.305}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0066", "family": "heldout", "n": 499, "q": 531, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 4}}
+{"id": "held-0067", "family": "heldout", "n": 1283, "q": 1839549, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 6.023}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.427}}
+{"id": "held-0068", "family": "heldout", "n": 1118, "q": 2045, "m": 2236, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.185}}
+{"id": "held-0069", "family": "heldout", "n": 2126, "q": 18113948304465305155621, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 118, "m": 133}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.067}}
+{"id": "held-0070", "family": "heldout", "n": 1844, "q": 198799375901138287, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 56, "m": 26}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0071", "family": "heldout", "n": 1129, "q": 1024, "m": 952, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.991}}
+{"id": "held-0072", "family": "heldout", "n": 717, "q": 108198, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.896}}
+{"id": "held-0073", "family": "heldout", "n": 2702, "q": 4251805942044722402386451, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.175}}
+{"id": "held-0074", "family": "heldout", "n": 810, "q": 11802, "m": 810, "Xs": {"kind": "SparseTernary", "p": 32, "m": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.795}}
+{"id": "held-0075", "family": "heldout", "n": 520, "q": 1756999, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 6}}
+{"id": "held-0076", "family": "heldout", "n": 520, "q": 885, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "TUniform", "b": 6}}
+{"id": "held-0077", "family": "heldout", "n": 1205, "q": 3298, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 38, "m": 67}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0078", "family": "heldout", "n": 1154, "q": 42449, "m": 1154, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.508}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.499}}
+{"id": "held-0079", "family": "heldout", "n": 2207, "q": 347090484555003188465304466, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0080", "family": "heldout", "n": 1659, "q": 1338664453692546109, "m": 1659, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.645}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.049}}
+{"id": "held-0081", "family": "heldout", "n": 673, "q": 4096, "m": 673, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.56}}
+{"id": "held-0082", "family": "heldout", "n": 779, "q": 98595025, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.876}}
+{"id": "held-0083", "family": "heldout", "n": 1088, "q": 1837, "m": 2176, "Xs": {"kind": "SparseTernary", "p": 64, "m": 63}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0084", "family": "heldout", "n": 1019, "q": 43930, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0085", "family": "heldout", "n": 454, "q": 482643, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.765}}
+{"id": "held-0086", "family": "heldout", "n": 1330, "q": 3887779, "m": 1038, "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.243}}
+{"id": "held-0087", "family": "heldout", "n": 1125, "q": 3749, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 124, "m": 67}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.729}}
+{"id": "held-0088", "family": "heldout", "n": 2311, "q": 237556922424787954121175, "m": 5795, "Xs": {"kind": "SparseTernary", "p": 128, "m": 20}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0089", "family": "heldout", "n": 1569, "q": 3632961273664451158, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0090", "family": "heldout", "n": 2301, "q": 29957028009869547703, "m": 2301, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.298}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.649}}
+{"id": "held-0091", "family": "heldout", "n": 2954, "q": 2379859066076440126537447377083, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.285}}
+{"id": "held-0092", "family": "heldout", "n": 402, "q": 32768, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 1}}
+{"id": "held-0093", "family": "heldout", "n": 561, "q": 3350, "m": 1122, "Xs": {"kind": "SparseTernary", "p": 45, "m": 41}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0094", "family": "heldout", "n": 738, "q": 635495, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 6, "m": 13}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.772}}
+{"id": "held-0095", "family": "heldout", "n": 2771, "q": 136339375747683, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 255, "m": 432}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}}
+{"id": "held-0096", "family": "heldout", "n": 782, "q": 1024, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.58}}
+{"id": "held-0097", "family": "heldout", "n": 1148, "q": 1422661, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 0}}
+{"id": "held-0098", "family": "heldout", "n": 1396, "q": 3322122845905991, "m": 2792, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.587}, "Xe": {"kind": "TUniform", "b": 4}}
+{"id": "held-0099", "family": "heldout", "n": 302, "q": 4096, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.223}}
+{"id": "held-0100", "family": "heldout", "n": 877, "q": 68277, "m": 1754, "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.142}}
+{"id": "held-0101", "family": "heldout", "n": 380, "q": 4096, "m": 380, "Xs": {"kind": "SparseTernary", "p": 20, "m": 23}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.3}}
+{"id": "held-0102", "family": "heldout", "n": 975, "q": 8023, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.569}}
+{"id": "held-0103", "family": "heldout", "n": 1789, "q": 11211722847899, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 84, "m": 93}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.083}}
+{"id": "held-0104", "family": "heldout", "n": 240, "q": 87267, "m": 453, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.893}}
+{"id": "held-0105", "family": "heldout", "n": 2952, "q": 61331678857239001394941014193, "m": 2952, "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.6}}
+{"id": "held-0106", "family": "heldout", "n": 584, "q": 29071, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 15, "m": 18}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0107", "family": "heldout", "n": 598, "q": 14549, "m": 1196, "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "CenteredBinomial", "eta": 2}}
+{"id": "held-0108", "family": "heldout", "n": 1238, "q": 2433, "m": 1238, "Xs": {"kind": "Uniform", "a": -4, "b": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.796}}
+{"id": "held-0109", "family": "heldout", "n": 2680, "q": 129799128915629561842395346, "m": 7891, "Xs": {"kind": "SparseTernary", "p": 238, "m": 238}, "Xe": {"kind": "TUniform", "b": 3}}
+{"id": "held-0110", "family": "heldout", "n": 2248, "q": 53981790279489, "m": 4330, "Xs": {"kind": "DiscreteGaussian", "stddev": 6.513}, "Xe": {"kind": "TUniform", "b": 0}}
+{"id": "held-0111", "family": "heldout", "n": 1313, "q": 8796093022208, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 157, "m": 72}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.634}}
+{"id": "held-0112", "family": "heldout", "n": 2960, "q": 277892415959473167807, "m": 7130, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0113", "family": "heldout", "n": 976, "q": 21701, "m": "oo", "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0114", "family": "heldout", "n": 2201, "q": 73786976294838206464, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0115", "family": "heldout", "n": 2854, "q": 6398570248049710397, "m": 5708, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.262}}
+{"id": "held-0116", "family": "heldout", "n": 2830, "q": 547187839331172420622966588197, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 6}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0117", "family": "heldout", "n": 1642, "q": 90738985342386706, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 7}}
+{"id": "held-0118", "family": "heldout", "n": 2947, "q": 125256715043459710, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 34, "m": 48}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0119", "family": "heldout", "n": 561, "q": 3543, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 40, "m": 14}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.306}}
+{"id": "held-0120", "family": "heldout", "n": 373, "q": 10625, "m": 746, "Xs": {"kind": "DiscreteGaussian", "stddev": 7.276}, "Xe": {"kind": "CenteredBinomial", "eta": 7}}
+{"id": "held-0121", "family": "heldout", "n": 1278, "q": 46029, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 43, "m": 0}, "Xe": {"kind": "CenteredBinomial", "eta": 6}}
+{"id": "held-0122", "family": "heldout", "n": 582, "q": 18149, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 6.739}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0123", "family": "heldout", "n": 1386, "q": 2507, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 96, "m": 153}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.138}}
+{"id": "held-0124", "family": "heldout", "n": 1057, "q": 4096, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 53, "m": 15}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.842}}
+{"id": "held-0125", "family": "heldout", "n": 1281, "q": 730886, "m": "oo", "Xs": {"kind": "Uniform", "a": -1, "b": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.703}}
+{"id": "held-0126", "family": "heldout", "n": 2577, "q": 1913491674743253107, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0127", "family": "heldout", "n": 1117, "q": 270074, "m": 1117, "Xs": {"kind": "CenteredBinomial", "eta": 6}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.873}}
+{"id": "held-0128", "family": "heldout", "n": 348, "q": 62742, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.953}}
+{"id": "held-0129", "family": "heldout", "n": 707, "q": 5611, "m": 707, "Xs": {"kind": "SparseTernary", "p": 18, "m": 10}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.788}}
+{"id": "held-0130", "family": "heldout", "n": 2694, "q": 238903032901533789, "m": 3402, "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0131", "family": "heldout", "n": 1103, "q": 4194304, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0132", "family": "heldout", "n": 932, "q": 2105, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0133", "family": "heldout", "n": 541, "q": 3265, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.652}}
+{"id": "held-0134", "family": "heldout", "n": 357, "q": 524288, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 7.717}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.98}}
+{"id": "held-0135", "family": "heldout", "n": 428, "q": 6397, "m": 428, "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "TUniform", "b": 0}}
+{"id": "held-0136", "family": "heldout", "n": 615, "q": 3605883, "m": 786, "Xs": {"kind": "SparseTernary", "p": 34, "m": 59}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.391}}
+{"id": "held-0137", "family": "heldout", "n": 1630, "q": 6065524711, "m": 3165, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.882}}
+{"id": "held-0138", "family": "heldout", "n": 410, "q": 3311373, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0139", "family": "heldout", "n": 2104, "q": 8554835182788825843, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 72, "m": 4}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0140", "family": "heldout", "n": 2409, "q": 13836795599097996085438918881, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0141", "family": "heldout", "n": 2858, "q": 1477142668678006061257, "m": 2858, "Xs": {"kind": "SparseTernary", "p": 266, "m": 214}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0142", "family": "heldout", "n": 618, "q": 2846, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 50, "m": 5}, "Xe": {"kind": "TUniform", "b": 2}}
+{"id": "held-0143", "family": "heldout", "n": 639, "q": 6275501, "m": 1867, "Xs": {"kind": "SparseTernary", "p": 125, "m": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.026}}
+{"id": "held-0144", "family": "heldout", "n": 1326, "q": 26501423792021943, "m": "oo", "Xs": {"kind": "Uniform", "a": -4, "b": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.298}}
+{"id": "held-0145", "family": "heldout", "n": 1176, "q": 335827, "m": 1176, "Xs": {"kind": "SparseTernary", "p": 250, "m": 19}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.436}}
+{"id": "held-0146", "family": "heldout", "n": 422, "q": 11753, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0147", "family": "heldout", "n": 615, "q": 2501, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 42, "m": 71}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0148", "family": "heldout", "n": 306, "q": 2753, "m": 659, "Xs": {"kind": "DiscreteGaussian", "stddev": 6.471}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.847}}
+{"id": "held-0149", "family": "heldout", "n": 2463, "q": 24595536421814, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 207, "m": 331}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0150", "family": "heldout", "n": 617, "q": 262144, "m": 1234, "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.553}}
+{"id": "held-0151", "family": "heldout", "n": 2468, "q": 18125511898400417817269316786, "m": 2468, "Xs": {"kind": "SparseTernary", "p": 139, "m": 131}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.152}}
+{"id": "held-0152", "family": "heldout", "n": 1260, "q": 1024, "m": 2520, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.162}}
+{"id": "held-0153", "family": "heldout", "n": 1515, "q": 35184372088832, "m": 3030, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.078}}
+{"id": "held-0154", "family": "heldout", "n": 1614, "q": 1354598189747, "m": 1614, "Xs": {"kind": "SparseTernary", "p": 221, "m": 34}, "Xe": {"kind": "CenteredBinomial", "eta": 7}}
+{"id": "held-0155", "family": "heldout", "n": 1596, "q": 4387240133598, "m": 1596, "Xs": {"kind": "SparseTernary", "p": 166, "m": 178}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0156", "family": "heldout", "n": 333, "q": 4096, "m": 666, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.016}}
+{"id": "held-0157", "family": "heldout", "n": 554, "q": 89527, "m": 964, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.114}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0158", "family": "heldout", "n": 374, "q": 4096, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 24, "m": 13}, "Xe": {"kind": "TUniform", "b": 2}}
+{"id": "held-0159", "family": "heldout", "n": 1782, "q": 553417242, "m": 899, "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.255}}
+{"id": "held-0160", "family": "heldout", "n": 969, "q": 73341442619, "m": 969, "Xs": {"kind": "SparseTernary", "p": 34, "m": 4}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0161", "family": "heldout", "n": 602, "q": 2378, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 1.364}, "Xe": {"kind": "CenteredBinomial", "eta": 2}}
+{"id": "held-0162", "family": "heldout", "n": 2209, "q": 10311087717539391995, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 7}}
+{"id": "held-0163", "family": "heldout", "n": 447, "q": 105971, "m": 408, "Xs": {"kind": "SparseTernary", "p": 89, "m": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.645}}
+{"id": "held-0164", "family": "heldout", "n": 333, "q": 130370, "m": "oo", "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.552}}
+{"id": "held-0165", "family": "heldout", "n": 823, "q": 16777216, "m": 1008, "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0166", "family": "heldout", "n": 393, "q": 12647, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.183}}
+{"id": "held-0167", "family": "heldout", "n": 976, "q": 226421, "m": "oo", "Xs": {"kind": "Uniform", "a": -3, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.398}}
+{"id": "held-0168", "family": "heldout", "n": 992, "q": 759857, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 76, "m": 7}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0169", "family": "heldout", "n": 1198, "q": 866433, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 39, "m": 61}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.534}}
+{"id": "held-0170", "family": "heldout", "n": 1067, "q": 183004474261, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0171", "family": "heldout", "n": 935, "q": 602733, "m": 935, "Xs": {"kind": "SparseTernary", "p": 58, "m": 14}, "Xe": {"kind": "CenteredBinomial", "eta": 6}}
+{"id": "held-0172", "family": "heldout", "n": 486, "q": 3593, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.519}}
+{"id": "held-0173", "family": "heldout", "n": 458, "q": 2097152, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 5.1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.147}}
+{"id": "held-0174", "family": "heldout", "n": 561, "q": 5391055, "m": 1122, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.711}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.459}}
+{"id": "held-0175", "family": "heldout", "n": 638, "q": 16384, "m": 638, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.059}, "Xe": {"kind": "TUniform", "b": 4}}
+{"id": "held-0176", "family": "heldout", "n": 1646, "q": 63818609, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0177", "family": "heldout", "n": 1447, "q": 12363924761991757, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 5.13}, "Xe": {"kind": "CenteredBinomial", "eta": 6}}
+{"id": "held-0178", "family": "heldout", "n": 1218, "q": 56749, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 4.101}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0179", "family": "heldout", "n": 905, "q": 1073741824, "m": 2105, "Xs": {"kind": "SparseTernary", "p": 149, "m": 19}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0180", "family": "heldout", "n": 1231, "q": 998495699666, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 29, "m": 31}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.459}}
+{"id": "held-0181", "family": "heldout", "n": 426, "q": 26735, "m": 852, "Xs": {"kind": "SparseTernary", "p": 30, "m": 11}, "Xe": {"kind": "TUniform", "b": 1}}
+{"id": "held-0182", "family": "heldout", "n": 2614, "q": 142449981683358438, "m": 5818, "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.874}}
+{"id": "held-0183", "family": "heldout", "n": 731, "q": 3214, "m": 1095, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.314}, "Xe": {"kind": "TUniform", "b": 6}}
+{"id": "held-0184", "family": "heldout", "n": 1392, "q": 1449, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.488}}
+{"id": "held-0185", "family": "heldout", "n": 911, "q": 93427665550, "m": 911, "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.5}}
+{"id": "held-0186", "family": "heldout", "n": 1235, "q": 185865, "m": 2470, "Xs": {"kind": "SparseTernary", "p": 45, "m": 75}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.657}}
+{"id": "held-0187", "family": "heldout", "n": 1794, "q": 1953940092744719032983, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 3.89}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.759}}
+{"id": "held-0188", "family": "heldout", "n": 1126, "q": 54884330783, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.124}}
+{"id": "held-0189", "family": "heldout", "n": 993, "q": 1865127, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 74, "m": 9}, "Xe": {"kind": "TUniform", "b": 0}}
+{"id": "held-0190", "family": "heldout", "n": 1152, "q": 8238923, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 156, "m": 10}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.951}}
+{"id": "held-0191", "family": "heldout", "n": 484, "q": 375291, "m": "oo", "Xs": {"kind": "Uniform", "a": -2, "b": 2}, "Xe": {"kind": "CenteredBinomial", "eta": 2}}
+{"id": "held-0192", "family": "heldout", "n": 393, "q": 3354, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 6.25}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.54}}
+{"id": "held-0193", "family": "heldout", "n": 2016, "q": 7099277046, "m": 2016, "Xs": {"kind": "CenteredBinomial", "eta": 6}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.417}}
+{"id": "held-0194", "family": "heldout", "n": 2634, "q": 45939644368266573, "m": 3626, "Xs": {"kind": "SparseTernary", "p": 55, "m": 44}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.884}}
+{"id": "held-0195", "family": "heldout", "n": 618, "q": 3973, "m": 618, "Xs": {"kind": "DiscreteGaussian", "stddev": 4.3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.993}}
+{"id": "held-0196", "family": "heldout", "n": 2674, "q": 1538869391367124810456420224738035, "m": 5348, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.156}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.129}}
+{"id": "held-0197", "family": "heldout", "n": 1530, "q": 563344234417814505, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 1.043}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0198", "family": "heldout", "n": 622, "q": 5703, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0199", "family": "heldout", "n": 1372, "q": 1221, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}}
+{"id": "held-0200", "family": "heldout", "n": 1227, "q": 1073741824, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 209, "m": 18}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.843}}
+{"id": "held-0201", "family": "heldout", "n": 1278, "q": 40343, "m": 2794, "Xs": {"kind": "SparseTernary", "p": 149, "m": 79}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.696}}
+{"id": "held-0202", "family": "heldout", "n": 423, "q": 2155, "m": 363, "Xs": {"kind": "SparseTernary", "p": 36, "m": 55}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0203", "family": "heldout", "n": 1327, "q": 14647, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 5.86}, "Xe": {"kind": "TUniform", "b": 1}}
+{"id": "held-0204", "family": "heldout", "n": 1164, "q": 918461, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0205", "family": "heldout", "n": 697, "q": 65536, "m": 697, "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0206", "family": "heldout", "n": 2090, "q": 10046342602210, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 419, "m": 83}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.931}}
+{"id": "held-0207", "family": "heldout", "n": 2267, "q": 2361183241434822606848, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 7}}
+{"id": "held-0208", "family": "heldout", "n": 979, "q": 1934657, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 93, "m": 40}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.52}}
+{"id": "held-0209", "family": "heldout", "n": 710, "q": 134217728, "m": 710, "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.621}}
+{"id": "held-0210", "family": "heldout", "n": 2863, "q": 567650531129324568811706997585095017, "m": "oo", "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.406}}
+{"id": "held-0211", "family": "heldout", "n": 335, "q": 1048576, "m": 335, "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0212", "family": "heldout", "n": 2641, "q": 23043712009036381051971, "m": 5333, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.108}}
+{"id": "held-0213", "family": "heldout", "n": 587, "q": 48089, "m": 1650, "Xs": {"kind": "SparseTernary", "p": 52, "m": 5}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0214", "family": "heldout", "n": 753, "q": 1024, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 53, "m": 30}, "Xe": {"kind": "TUniform", "b": 4}}
+{"id": "held-0215", "family": "heldout", "n": 617, "q": 292149, "m": "oo", "Xs": {"kind": "Uniform", "a": -3, "b": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.025}}
+{"id": "held-0216", "family": "heldout", "n": 2024, "q": 3620777858755, "m": 2024, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.614}}
+{"id": "held-0217", "family": "heldout", "n": 704, "q": 12295, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.998}}
+{"id": "held-0218", "family": "heldout", "n": 1277, "q": 1733, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 236, "m": 79}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.462}}
+{"id": "held-0219", "family": "heldout", "n": 1020, "q": 34359738368, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.45}}
+{"id": "held-0220", "family": "heldout", "n": 359, "q": 605026, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.59}}
+{"id": "held-0221", "family": "heldout", "n": 1584, "q": 33131221664087695, "m": 1584, "Xs": {"kind": "SparseTernary", "p": 278, "m": 34}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0222", "family": "heldout", "n": 1228, "q": 2567394439, "m": 689, "Xs": {"kind": "DiscreteGaussian", "stddev": 7.192}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.101}}
+{"id": "held-0223", "family": "heldout", "n": 1876, "q": 1803991141, "m": 3752, "Xs": {"kind": "SparseTernary", "p": 118, "m": 169}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0224", "family": "heldout", "n": 1135, "q": 13470, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.734}}
+{"id": "held-0225", "family": "heldout", "n": 442, "q": 63879, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 1.505}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.933}}
+{"id": "held-0226", "family": "heldout", "n": 953, "q": 1414614, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0227", "family": "heldout", "n": 1305, "q": 8192, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0228", "family": "heldout", "n": 1152, "q": 778, "m": 816, "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0229", "family": "heldout", "n": 673, "q": 1000971, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 3.513}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0230", "family": "heldout", "n": 2660, "q": 17447100415683783, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 2}}
+{"id": "held-0231", "family": "heldout", "n": 2590, "q": 11405115616729769473780003872122, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.41}}
+{"id": "held-0232", "family": "heldout", "n": 583, "q": 1048576, "m": 1166, "Xs": {"kind": "SparseTernary", "p": 20, "m": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.661}}
+{"id": "held-0233", "family": "heldout", "n": 2313, "q": 159538134686754230308263, "m": 4626, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.755}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.97}}
+{"id": "held-0234", "family": "heldout", "n": 2865, "q": 13260458353579375370449953110277175, "m": 5730, "Xs": {"kind": "Uniform", "a": -3, "b": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.942}}
+{"id": "held-0235", "family": "heldout", "n": 1215, "q": 2651194, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "TUniform", "b": 5}}
+{"id": "held-0236", "family": "heldout", "n": 1704, "q": 19089012550696349, "m": 1704, "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.86}}
+{"id": "held-0237", "family": "heldout", "n": 1845, "q": 4398046511104, "m": 1801, "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0238", "family": "heldout", "n": 1911, "q": 11002447561055, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 84, "m": 31}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.629}}
+{"id": "held-0239", "family": "heldout", "n": 2059, "q": 191151954718941214, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 101, "m": 186}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0240", "family": "heldout", "n": 884, "q": 105971, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 63, "m": 65}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.479}}
+{"id": "held-0241", "family": "heldout", "n": 1491, "q": 102857149, "m": 4312, "Xs": {"kind": "SparseTernary", "p": 46, "m": 15}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.488}}
+{"id": "held-0242", "family": "heldout", "n": 1133, "q": 69159, "m": 2266, "Xs": {"kind": "DiscreteGaussian", "stddev": 6.637}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.717}}
+{"id": "held-0243", "family": "heldout", "n": 1433, "q": 62301545, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 91, "m": 138}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0244", "family": "heldout", "n": 1120, "q": 2742685, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 6.874}, "Xe": {"kind": "CenteredBinomial", "eta": 6}}
+{"id": "held-0245", "family": "heldout", "n": 1173, "q": 1024, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 65, "m": 87}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.891}}
+{"id": "held-0246", "family": "heldout", "n": 2962, "q": 102328219577802522036195300990101, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.189}}
+{"id": "held-0247", "family": "heldout", "n": 1435, "q": 224779388420002, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0248", "family": "heldout", "n": 1871, "q": 36893488147419103232, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 6.669}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.821}}
+{"id": "held-0249", "family": "heldout", "n": 1230, "q": 2048, "m": 2300, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.985}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.301}}
+{"id": "held-0250", "family": "heldout", "n": 971, "q": 1254395, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0251", "family": "heldout", "n": 437, "q": 7867, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 57, "m": 10}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.376}}
+{"id": "held-0252", "family": "heldout", "n": 2703, "q": 208392547137833036787393713909, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 201, "m": 278}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.863}}
+{"id": "held-0253", "family": "heldout", "n": 1145, "q": 1417, "m": 2604, "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0254", "family": "heldout", "n": 308, "q": 2598, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 27, "m": 10}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0255", "family": "heldout", "n": 1194, "q": 659658187779, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.787}}
+{"id": "held-0256", "family": "heldout", "n": 883, "q": 7003583, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 5.983}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.614}}
+{"id": "held-0257", "family": "heldout", "n": 2943, "q": 7877691363358621873326, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 286, "m": 128}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0258", "family": "heldout", "n": 909, "q": 65536, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.797}}
+{"id": "held-0259", "family": "heldout", "n": 1212, "q": 346750, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 4.922}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.318}}
+{"id": "held-0260", "family": "heldout", "n": 621, "q": 82507, "m": 638, "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0261", "family": "heldout", "n": 2671, "q": 182277956886774133575, "m": 2671, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0262", "family": "heldout", "n": 268, "q": 4578, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0263", "family": "heldout", "n": 1335, "q": 262144, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.862}}
+{"id": "held-0264", "family": "heldout", "n": 634, "q": 12433, "m": 634, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 0}}
+{"id": "held-0265", "family": "heldout", "n": 617, "q": 1206, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.71}}
+{"id": "held-0266", "family": "heldout", "n": 2281, "q": 5798309065061125797332257650, "m": 4562, "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0267", "family": "heldout", "n": 1125, "q": 549755813888, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0268", "family": "heldout", "n": 1323, "q": 23606, "m": 2854, "Xs": {"kind": "DiscreteGaussian", "stddev": 6.496}, "Xe": {"kind": "TUniform", "b": 6}}
+{"id": "held-0269", "family": "heldout", "n": 827, "q": 4282398, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 1.121}, "Xe": {"kind": "TUniform", "b": 5}}
+{"id": "held-0270", "family": "heldout", "n": 1430, "q": 43511531485, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.314}}
+{"id": "held-0271", "family": "heldout", "n": 349, "q": 16384, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 28, "m": 1}, "Xe": {"kind": "TUniform", "b": 6}}
+{"id": "held-0272", "family": "heldout", "n": 393, "q": 37151, "m": 393, "Xs": {"kind": "DiscreteGaussian", "stddev": 2.705}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.306}}
+{"id": "held-0273", "family": "heldout", "n": 1620, "q": 549755813888, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0274", "family": "heldout", "n": 2155, "q": 64571574003439, "m": 4310, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -3, "b": 3}}
+{"id": "held-0275", "family": "heldout", "n": 1289, "q": 1962608115, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 7.459}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0276", "family": "heldout", "n": 2647, "q": 18446744073709551616, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.573}}
+{"id": "held-0277", "family": "heldout", "n": 1812, "q": 273690445899997697, "m": 1812, "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0278", "family": "heldout", "n": 2456, "q": 257748203119684069691155, "m": 2456, "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.36}}
+{"id": "held-0279", "family": "heldout", "n": 2111, "q": 820021415388215691891, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0280", "family": "heldout", "n": 755, "q": 31539, "m": 755, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.797}}
+{"id": "held-0281", "family": "heldout", "n": 931, "q": 2147483648, "m": 1862, "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.32}}
+{"id": "held-0282", "family": "heldout", "n": 724, "q": 6348183, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "TUniform", "b": 0}}
+{"id": "held-0283", "family": "heldout", "n": 1744, "q": 1862995496455, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 171, "m": 163}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.335}}
+{"id": "held-0284", "family": "heldout", "n": 681, "q": 2723138, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 47, "m": 78}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}}
+{"id": "held-0285", "family": "heldout", "n": 666, "q": 32768, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "TUniform", "b": 0}}
+{"id": "held-0286", "family": "heldout", "n": 1038, "q": 252399, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.546}}
+{"id": "held-0287", "family": "heldout", "n": 1555, "q": 1229556491, "m": 873, "Xs": {"kind": "SparseTernary", "p": 56, "m": 3}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0288", "family": "heldout", "n": 649, "q": 218479, "m": 649, "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "TUniform", "b": 6}}
+{"id": "held-0289", "family": "heldout", "n": 991, "q": 81278113, "m": 991, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.459}}
+{"id": "held-0290", "family": "heldout", "n": 766, "q": 41662, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 1.316}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.051}}
+{"id": "held-0291", "family": "heldout", "n": 1318, "q": 36230893320729, "m": 1318, "Xs": {"kind": "Uniform", "a": -4, "b": 5}, "Xe": {"kind": "TUniform", "b": 6}}
+{"id": "held-0292", "family": "heldout", "n": 515, "q": 4793, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.823}}
+{"id": "held-0293", "family": "heldout", "n": 2585, "q": 30432566598282711673509239784101, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.235}}
+{"id": "held-0294", "family": "heldout", "n": 807, "q": 724893, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "TUniform", "b": 1}}
+{"id": "held-0295", "family": "heldout", "n": 451, "q": 24995, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.265}}
+{"id": "held-0296", "family": "heldout", "n": 1324, "q": 7346223, "m": 1324, "Xs": {"kind": "SparseTernary", "p": 30, "m": 20}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0297", "family": "heldout", "n": 2295, "q": 21946273086113, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 236, "m": 249}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.614}}
+{"id": "held-0298", "family": "heldout", "n": 2556, "q": 126538048511876977529329589755, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 265, "m": 196}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.066}}
+{"id": "held-0299", "family": "heldout", "n": 1300, "q": 253758007155359, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 4.652}, "Xe": {"kind": "TUniform", "b": 5}}
+{"id": "held-0300", "family": "heldout", "n": 1515, "q": 140737488355328, "m": 1515, "Xs": {"kind": "Uniform", "a": -4, "b": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.338}}
+{"id": "held-0301", "family": "heldout", "n": 551, "q": 8192, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 5.324}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0302", "family": "heldout", "n": 969, "q": 33554432, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.164}}
+{"id": "held-0303", "family": "heldout", "n": 2432, "q": 368640045700604967, "m": 4864, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.02}}
+{"id": "held-0304", "family": "heldout", "n": 1341, "q": 84387169841517, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 63, "m": 41}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0305", "family": "heldout", "n": 602, "q": 5225, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0306", "family": "heldout", "n": 1215, "q": 5463507, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 4.183}, "Xe": {"kind": "TUniform", "b": 6}}
+{"id": "held-0307", "family": "heldout", "n": 631, "q": 3991, "m": 1052, "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0308", "family": "heldout", "n": 753, "q": 10999, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0309", "family": "heldout", "n": 490, "q": 2048, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 28, "m": 8}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.199}}
+{"id": "held-0310", "family": "heldout", "n": 1323, "q": 2068690, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.842}}
+{"id": "held-0311", "family": "heldout", "n": 1133, "q": 40273, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.603}}
+{"id": "held-0312", "family": "heldout", "n": 1070, "q": 2097152, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 62, "m": 96}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0313", "family": "heldout", "n": 1123, "q": 27773, "m": "oo", "Xs": {"kind": "Uniform", "a": -4, "b": 5}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0314", "family": "heldout", "n": 1924, "q": 31678883283, "m": 2973, "Xs": {"kind": "DiscreteGaussian", "stddev": 7.764}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}}
+{"id": "held-0315", "family": "heldout", "n": 1575, "q": 1475500101, "m": 1575, "Xs": {"kind": "SparseTernary", "p": 107, "m": 115}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0316", "family": "heldout", "n": 464, "q": 32768, "m": 801, "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 2}}
+{"id": "held-0317", "family": "heldout", "n": 1351, "q": 6890102, "m": 1351, "Xs": {"kind": "SparseTernary", "p": 199, "m": 131}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.097}}
+{"id": "held-0318", "family": "heldout", "n": 805, "q": 8388608, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.992}}
+{"id": "held-0319", "family": "heldout", "n": 473, "q": 4536913, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.82}}
+{"id": "held-0320", "family": "heldout", "n": 1107, "q": 267649245, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.87}}
+{"id": "held-0321", "family": "heldout", "n": 445, "q": 31670, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 88, "m": 17}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.205}}
+{"id": "held-0322", "family": "heldout", "n": 2412, "q": 317306506559661597, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.772}}
+{"id": "held-0323", "family": "heldout", "n": 2319, "q": 3700539447931, "m": 4638, "Xs": {"kind": "CenteredBinomial", "eta": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.765}}
+{"id": "held-0324", "family": "heldout", "n": 1297, "q": 1142546, "m": 2594, "Xs": {"kind": "SparseTernary", "p": 159, "m": 23}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0325", "family": "heldout", "n": 246, "q": 2048, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 8, "m": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.673}}
+{"id": "held-0326", "family": "heldout", "n": 1236, "q": 922462, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.901}}
+{"id": "held-0327", "family": "heldout", "n": 1678, "q": 804852848069, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 33, "m": 12}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.598}}
+{"id": "held-0328", "family": "heldout", "n": 2937, "q": 34330732541011135501282507743839, "m": 2937, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0329", "family": "heldout", "n": 2116, "q": 440128495153103475203590, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 6.659}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0330", "family": "heldout", "n": 978, "q": 33693, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.066}}
+{"id": "held-0331", "family": "heldout", "n": 956, "q": 1915863, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 20, "m": 22}, "Xe": {"kind": "CenteredBinomial", "eta": 7}}
+{"id": "held-0332", "family": "heldout", "n": 776, "q": 6166334, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.898}}
+{"id": "held-0333", "family": "heldout", "n": 982, "q": 869841, "m": "oo", "Xs": {"kind": "Uniform", "a": -2, "b": 2}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.337}}
+{"id": "held-0334", "family": "heldout", "n": 713, "q": 294457, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.843}}
+{"id": "held-0335", "family": "heldout", "n": 632, "q": 4194304, "m": 1264, "Xs": {"kind": "SparseTernary", "p": 13, "m": 8}, "Xe": {"kind": "CenteredBinomial", "eta": 7}}
+{"id": "held-0336", "family": "heldout", "n": 1253, "q": 2447, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.261}}
+{"id": "held-0337", "family": "heldout", "n": 2646, "q": 35916651023229368789333551823, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 413, "m": 41}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.223}}
+{"id": "held-0338", "family": "heldout", "n": 1325, "q": 134095534292557, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 6}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.05}}
+{"id": "held-0339", "family": "heldout", "n": 1314, "q": 82797, "m": 1314, "Xs": {"kind": "SparseTernary", "p": 123, "m": 174}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0340", "family": "heldout", "n": 658, "q": 32323, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 7.02}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.925}}
+{"id": "held-0341", "family": "heldout", "n": 2973, "q": 2514251892803747928875835350, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 344, "m": 28}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.633}}
+{"id": "held-0342", "family": "heldout", "n": 561, "q": 3306023, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 5.81}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.973}}
+{"id": "held-0343", "family": "heldout", "n": 1681, "q": 117535386264589, "m": 2110, "Xs": {"kind": "SparseTernary", "p": 214, "m": 73}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.715}}
+{"id": "held-0344", "family": "heldout", "n": 476, "q": 6521522, "m": 476, "Xs": {"kind": "DiscreteGaussian", "stddev": 3.809}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0345", "family": "heldout", "n": 495, "q": 62722, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 6}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.003}}
+{"id": "held-0346", "family": "heldout", "n": 2085, "q": 228826799131, "m": 1329, "Xs": {"kind": "DiscreteGaussian", "stddev": 5.325}, "Xe": {"kind": "TUniform", "b": 5}}
+{"id": "held-0347", "family": "heldout", "n": 849, "q": 31077047, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.58}}
+{"id": "held-0348", "family": "heldout", "n": 1104, "q": 29971, "m": 801, "Xs": {"kind": "Uniform", "a": -3, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.893}}
+{"id": "held-0349", "family": "heldout", "n": 1582, "q": 8196941469061711831, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 130, "m": 216}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.255}}
+{"id": "held-0350", "family": "heldout", "n": 2642, "q": 3568189399154268896414209, "m": "oo", "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.464}}
+{"id": "held-0351", "family": "heldout", "n": 1397, "q": 14172019, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.757}}
+{"id": "held-0352", "family": "heldout", "n": 362, "q": 397414, "m": 724, "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 4}}
+{"id": "held-0353", "family": "heldout", "n": 2376, "q": 9730126012179443694231449289, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 116, "m": 210}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.936}}
+{"id": "held-0354", "family": "heldout", "n": 2483, "q": 18820857220095, "m": 4966, "Xs": {"kind": "SparseTernary", "p": 278, "m": 253}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.674}}
+{"id": "held-0355", "family": "heldout", "n": 520, "q": 7470, "m": 520, "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -6, "b": 6}}
+{"id": "held-0356", "family": "heldout", "n": 597, "q": 4051, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 6.227}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.641}}
+{"id": "held-0357", "family": "heldout", "n": 1134, "q": 3564831, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 5}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.671}}
+{"id": "held-0358", "family": "heldout", "n": 1973, "q": 6458276265578973922813, "m": 3946, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.922}}
+{"id": "held-0359", "family": "heldout", "n": 773, "q": 95409119, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.313}}
+{"id": "held-0360", "family": "heldout", "n": 1565, "q": 631570535226333, "m": 1565, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0361", "family": "heldout", "n": 1279, "q": 2682862306519182, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 217, "m": 51}, "Xe": {"kind": "CenteredBinomial", "eta": 2}}
+{"id": "held-0362", "family": "heldout", "n": 1170, "q": 5080643, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.322}}
+{"id": "held-0363", "family": "heldout", "n": 325, "q": 4096, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 2.047}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.088}}
+{"id": "held-0364", "family": "heldout", "n": 1241, "q": 335809, "m": 1789, "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0365", "family": "heldout", "n": 596, "q": 32945, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.037}}
+{"id": "held-0366", "family": "heldout", "n": 882, "q": 120338, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 88, "m": 6}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0367", "family": "heldout", "n": 354, "q": 315379, "m": 354, "Xs": {"kind": "DiscreteGaussian", "stddev": 7.449}, "Xe": {"kind": "DiscreteGaussian", "stddev": 5.543}}
+{"id": "held-0368", "family": "heldout", "n": 383, "q": 8192, "m": 383, "Xs": {"kind": "DiscreteGaussian", "stddev": 6.643}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0369", "family": "heldout", "n": 2719, "q": 206256092023974429272147609, "m": "oo", "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.793}}
+{"id": "held-0370", "family": "heldout", "n": 203, "q": 16313, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.417}}
+{"id": "held-0371", "family": "heldout", "n": 2344, "q": 252482094129, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "TUniform", "b": 5}}
+{"id": "held-0372", "family": "heldout", "n": 602, "q": 2317278, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 59, "m": 37}, "Xe": {"kind": "Uniform", "a": -4, "b": 4}}
+{"id": "held-0373", "family": "heldout", "n": 433, "q": 2055, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 5, "m": 12}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.114}}
+{"id": "held-0374", "family": "heldout", "n": 1296, "q": 15938, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 7.769}, "Xe": {"kind": "DiscreteGaussian", "stddev": 1.292}}
+{"id": "held-0375", "family": "heldout", "n": 2700, "q": 35657750171312058194291, "m": 1491, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0376", "family": "heldout", "n": 1278, "q": 122473, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "Uniform", "a": -1, "b": 1}}
+{"id": "held-0377", "family": "heldout", "n": 1272, "q": 737018, "m": 671, "Xs": {"kind": "DiscreteGaussian", "stddev": 7.356}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.622}}
+{"id": "held-0378", "family": "heldout", "n": 1140, "q": 1122, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 4.973}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.957}}
+{"id": "held-0379", "family": "heldout", "n": 636, "q": 1048576, "m": "oo", "Xs": {"kind": "Uniform", "a": -3, "b": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.335}}
+{"id": "held-0380", "family": "heldout", "n": 1119, "q": 619951, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 7.656}}
+{"id": "held-0381", "family": "heldout", "n": 339, "q": 61379, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 11, "m": 15}, "Xe": {"kind": "DiscreteGaussian", "stddev": 9.034}}
+{"id": "held-0382", "family": "heldout", "n": 557, "q": 1970563, "m": 557, "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "Uniform", "a": -2, "b": 2}}
+{"id": "held-0383", "family": "heldout", "n": 1248, "q": 970208348555, "m": 1248, "Xs": {"kind": "Uniform", "a": -4, "b": 4}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.05}}
+{"id": "held-0384", "family": "heldout", "n": 1081, "q": 4194304, "m": "oo", "Xs": {"kind": "DiscreteGaussian", "stddev": 1.325}, "Xe": {"kind": "CenteredBinomial", "eta": 8}}
+{"id": "held-0385", "family": "heldout", "n": 416, "q": 4194304, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "CenteredBinomial", "eta": 3}}
+{"id": "held-0386", "family": "heldout", "n": 1441, "q": 110801073858757022, "m": 1441, "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.038}}
+{"id": "held-0387", "family": "heldout", "n": 963, "q": 64461607471, "m": "oo", "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 8.015}}
+{"id": "held-0388", "family": "heldout", "n": 663, "q": 14102473, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 6.187}}
+{"id": "held-0389", "family": "heldout", "n": 2361, "q": 2622468543137852247623129413, "m": "oo", "Xs": {"kind": "Uniform", "a": -1, "b": 1}, "Xe": {"kind": "DiscreteGaussian", "stddev": 2.782}}
+{"id": "held-0390", "family": "heldout", "n": 950, "q": 262144, "m": 499, "Xs": {"kind": "SparseTernary", "p": 66, "m": 25}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0391", "family": "heldout", "n": 1003, "q": 28207, "m": "oo", "Xs": {"kind": "Binary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.328}}
+{"id": "held-0392", "family": "heldout", "n": 1814, "q": 7425870112891371307766, "m": 1814, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 4.537}}
+{"id": "held-0393", "family": "heldout", "n": 618, "q": 12938, "m": "oo", "Xs": {"kind": "CenteredBinomial", "eta": 1}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}
+{"id": "held-0394", "family": "heldout", "n": 2793, "q": 3664833337962638557357952246619, "m": 6734, "Xs": {"kind": "Ternary"}, "Xe": {"kind": "CenteredBinomial", "eta": 2}}
+{"id": "held-0395", "family": "heldout", "n": 2368, "q": 900964204112760169727643, "m": "oo", "Xs": {"kind": "Uniform", "a": -3, "b": 3}, "Xe": {"kind": "Uniform", "a": -5, "b": 5}}
+{"id": "held-0396", "family": "heldout", "n": 303, "q": 106801, "m": "oo", "Xs": {"kind": "Uniform", "a": -2, "b": 3}, "Xe": {"kind": "TUniform", "b": 5}}
+{"id": "held-0397", "family": "heldout", "n": 1387, "q": 10191016090665, "m": 2381, "Xs": {"kind": "Uniform", "a": -4, "b": 4}, "Xe": {"kind": "CenteredBinomial", "eta": 5}}
+{"id": "held-0398", "family": "heldout", "n": 2502, "q": 101702224341967166, "m": "oo", "Xs": {"kind": "SparseTernary", "p": 35, "m": 66}, "Xe": {"kind": "CenteredBinomial", "eta": 6}}
+{"id": "held-0399", "family": "heldout", "n": 1424, "q": 119119796608699267, "m": 1424, "Xs": {"kind": "DiscreteGaussian", "stddev": 1.426}, "Xe": {"kind": "CenteredBinomial", "eta": 1}}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use lest in your work, please cite it as below, and cite the lattice estimator it reproduces."
+title: "lest: a fast, faithful C port of the lattice estimator"
+type: software
+authors:
+  - family-names: Chatterjee
+    given-names: Debrup
+version: 0.4.0
+license: LGPL-3.0-or-later
+references:
+  - type: article
+    title: "On the concrete hardness of Learning with Errors"
+    authors:
+      - family-names: Albrecht
+        given-names: Martin R.
+      - family-names: Player
+        given-names: Rachel
+      - family-names: Scott
+        given-names: Sam
+    journal: "Journal of Mathematical Cryptology"
+    volume: 9
+    issue: 3
+    start: 169
+    end: 203
+    year: 2015
+    doi: 10.1515/jmc-2015-0016

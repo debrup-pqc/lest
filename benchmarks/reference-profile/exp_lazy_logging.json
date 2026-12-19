@@ -1,0 +1,122 @@
+[
+ {
+  "set": "Kyber512",
+  "attack": "bdd_hybrid",
+  "orig_s": 16.1,
+  "lazy_s": 14.69,
+  "speedup": 1.1,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber512",
+  "attack": "bdd_mitm_hybrid",
+  "orig_s": 66.12,
+  "lazy_s": 23.19,
+  "speedup": 2.85,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber512",
+  "attack": "dual_hybrid",
+  "orig_s": 12.05,
+  "lazy_s": 9.82,
+  "speedup": 1.23,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber512",
+  "attack": "rough_dual_hybrid",
+  "orig_s": 6.94,
+  "lazy_s": 5.54,
+  "speedup": 1.25,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber512",
+  "attack": "bkw",
+  "orig_s": 9.26,
+  "lazy_s": 8.8,
+  "speedup": 1.05,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber1024",
+  "attack": "bdd_hybrid",
+  "orig_s": 55.99,
+  "lazy_s": 49.16,
+  "speedup": 1.14,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber1024",
+  "attack": "bdd_mitm_hybrid",
+  "orig_s": 191.78,
+  "lazy_s": 73.9,
+  "speedup": 2.6,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber1024",
+  "attack": "dual_hybrid",
+  "orig_s": 36.83,
+  "lazy_s": 31.97,
+  "speedup": 1.15,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber1024",
+  "attack": "rough_dual_hybrid",
+  "orig_s": 26.76,
+  "lazy_s": 21.35,
+  "speedup": 1.25,
+  "identical_output": true
+ },
+ {
+  "set": "Kyber1024",
+  "attack": "bkw",
+  "orig_s": 16.33,
+  "lazy_s": 19.71,
+  "speedup": 0.83,
+  "identical_output": true
+ },
+ {
+  "set": "TFHE630",
+  "attack": "bdd_hybrid",
+  "orig_s": 40.66,
+  "lazy_s": 31.28,
+  "speedup": 1.3,
+  "identical_output": true
+ },
+ {
+  "set": "TFHE630",
+  "attack": "bdd_mitm_hybrid",
+  "orig_s": 175.83,
+  "lazy_s": 60.73,
+  "speedup": 2.9,
+  "identical_output": true
+ },
+ {
+  "set": "TFHE630",
+  "attack": "dual_hybrid",
+  "orig_s": 12.16,
+  "lazy_s": 9.73,
+  "speedup": 1.25,
+  "identical_output": true
+ },
+ {
+  "set": "TFHE630",
+  "attack": "rough_dual_hybrid",
+  "orig_s": 5.09,
+  "lazy_s": 4.05,
+  "speedup": 1.26,
+  "identical_output": true
+ },
+ {
+  "set": "TFHE630",
+  "attack": "bkw",
+  "orig_s": 10.84,
+  "lazy_s": 11.46,
+  "speedup": 0.95,
+  "identical_output": true
+ }
+]
