@@ -19,7 +19,8 @@ target_include_directories(lestcore PUBLIC include PRIVATE src)
 # Results must follow IEEE double arithmetic to track the reference: no fast-math, no
 # contraction into fused multiply-adds.
 if(MSVC)
-  target_compile_options(lestcore PUBLIC /fp:precise /W3)
+  # C4244/C4267 (int64_t to double, size_t narrowing) are intended throughout
+  target_compile_options(lestcore PUBLIC /fp:precise /W3 /wd4244 /wd4267)
   target_compile_definitions(lestcore PUBLIC _USE_MATH_DEFINES _CRT_SECURE_NO_WARNINGS)
 else()
   target_compile_options(lestcore PUBLIC -Wall -Wextra -Wpedantic -ffp-contract=off)

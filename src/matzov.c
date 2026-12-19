@@ -188,7 +188,13 @@ le_result le_dual_hybrid(const le_params *params, le_rc model)
     ear rp, re, rf;
     int64_t p, k_enum, k_fft, beta;
     /* p ranges over [2, q); for a huge q the loop ends by early abort long before */
-    int64_t p_stop = P.lnq < 60 ? (int64_t)llround(exp(P.lnq)) : ((int64_t)1 << 62);
+    /*
+     * llround() of a value of 2^63 or more is undefined in C; the stop is clamped to INT64_MAX
+     * there (what arm64 does in hardware, on which the port was validated) so that every
+     * platform searches the same range
+     */
+    double q = exp(P.lnq);
+    int64_t p_stop = P.lnq >= 60 ? ((int64_t)1 << 62) : q >= 0x1p63 ? INT64_MAX : (int64_t)llround(q);
     ear_init(&rp, 2, p_stop, 1);
     while (ear_next(&rp, &p)) {
         ear_init(&re, 0, P.n, 10);

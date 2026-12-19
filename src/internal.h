@@ -4,6 +4,20 @@
 #include <math.h>
 #include "lest.h"
 
+/* not in ISO C: glibc hides them in strict C11 mode, MSVC without _USE_MATH_DEFINES */
+#ifndef M_E
+#define M_E     2.71828182845904523536
+#endif
+#ifndef M_PI
+#define M_PI    3.14159265358979323846
+#endif
+#ifndef M_LN2
+#define M_LN2   0.69314718055994530942
+#endif
+#ifndef M_LN10
+#define M_LN10  2.30258509299404568402
+#endif
+
 #define LE_MAX_BETA 1754        /* estimator/conf.py: max_beta */
 
 static inline double le_log2(double x) { return log(x) / M_LN2; }
