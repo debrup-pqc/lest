@@ -20,6 +20,7 @@ le_cost le_cost_inf(void)
     c.rop_low = -INFINITY;
     c.beta_real = NAN;
     c.ell_q = -1;
+    c.dsd_remaining = NAN;
     return c;
 }
 

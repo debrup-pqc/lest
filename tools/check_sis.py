@@ -1,5 +1,11 @@
 """
-Check `lest sis` against reference SIS estimates (tests/data/sis_ref.jsonl, from tests/gen_sis_ref.py).
+Check `lest sis` against reference SIS estimates (tests/data/sis_ref.jsonl, from tests/gen_sis_ref.py),
+with the rules of tools/check.py: the same status, the same exception type for errors, identical
+integer parameters, log2 costs within --tol.
+
+That reference file records only rop, beta, eta, zeta and d, so unlike the other datasets there is
+nothing here to compare for mem, prob or delta; widening it means regenerating the file, which
+needs SageMath (tests/gen_sis_ref.py).
 
 Usage:  python3 tools/check_sis.py [--lest build/lest]
 """
@@ -11,12 +17,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from check import compare  # noqa: E402
+
+# the cost fields tests/data/sis_ref.jsonl carries, as a cost object for compare()
+REF_FIELDS = ("log2_rop", "beta", "eta", "zeta", "d")
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lest", default=str(ROOT / "build" / "lest"))
     ap.add_argument("--ref", default=str(ROOT / "tests" / "data" / "sis_ref.jsonl"))
+    ap.add_argument("--tol", type=float, default=1e-6)
     args = ap.parse_args()
     rows = [json.loads(l) for l in open(args.ref)]
     bad = ok = 0
@@ -27,15 +39,18 @@ def main():
                              capture_output=True, text=True).stdout
         g = json.loads(out)
         gc = g.get("cost", {})
-        same = g["status"] == r["status"]
-        if same and r["status"] == "ok":
-            same = abs(gc["log2_rop"] - r["log2_rop"]) <= 1e-6 and all(gc.get(k) == r[k] for k in ("beta", "eta", "zeta", "d") if k in r)
+        # the reference row is flat; compare() wants the estimator's shape
+        row = {"status": r["status"], "error": r.get("error", ""),
+               "cost": {k: r[k] for k in REF_FIELDS if k in r}}
+        problems, _, _ = compare(row, g, args.tol)
+        same = not problems
         if same:
             ok += 1
             ref_s += r["seconds"]
             c_s += g["seconds"]
         else:
             bad += 1
+            print(f"  {'; '.join(problems)}")
             print(f"MISMATCH {r['id']} {r['model']}: ref {r['status']} {r.get('log2_rop')} "
                   f"{ {k: r.get(k) for k in ('beta','eta','zeta','d')} } {r.get('error','')[:60]}; "
                   f"lest {g['status']} {gc.get('log2_rop')} { {k: gc.get(k) for k in ('beta','eta','zeta','d')} } {g.get('error','')[:60]}")

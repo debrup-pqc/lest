@@ -171,8 +171,27 @@ static le_cost sis_cost_zeta(sis_ctx *c, int64_t zeta, int64_t baseline_beta)
     return cost;
 }
 
+const char *le_sis_params_validate(const le_sis_params *p)
+{
+    if (p->n < 1) return "ValueError: n < 1";
+    if (p->n > LE_MAX_N) return "ValueError: n above LE_MAX_N";
+    if (isnan(p->lnq)) return "ValueError: the modulus q is not a number";
+    if (p->lnq < M_LN2) return "ValueError: q < 2";      /* -INFINITY for q = 0 */
+    if (isinf(p->lnq)) return "ValueError: the modulus q is not finite";
+    if (isnan(p->m) || p->m < 1) return "ValueError: m < 1";
+    if (isinf(p->m)) return "ValueError: m must be finite";
+    if (p->m > (double)LE_MAX_N) return "ValueError: m above LE_MAX_N";
+    if (p->m != floor(p->m)) return "ValueError: m is not an integer";
+    if (p->m < (double)p->n) return "ValueError: m < n";
+    if (isnan(p->length_bound) || p->length_bound <= 0)
+        return "ValueError: the length bound must be positive";
+    return NULL;
+}
+
 le_result le_sis_lattice(const le_sis_params *params, le_rc model)
 {
+    const char *bad = le_sis_params_validate(params);
+    if (bad) return le_result_error(bad);
     const char *error = NULL;
     le_cost cost;
     if (!params->infinity_norm) {

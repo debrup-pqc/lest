@@ -120,6 +120,43 @@ lest.sis_estimate(n=1024, q=8380417, m=2304, length_bound=350209, norm="oo")
 model, faithful or corrected mode) and, per attack, the `source` the reference cites for it.
 `lest --version` prints the version and reference commit.
 
+### Valid parameters
+
+lest reproduces the reference's *numbers*, not its willingness to be fed nonsense: a dimension of
+zero or NaN, a modulus below 2, a fractional or negative sample count, or a secret with more
+non-zero coordinates than coordinates is rejected with an error rather than answered with a
+cost. The checks are in the library, not only the command line
+(`le_params_validate`, `le_ntru_params_validate`, `le_sis_params_validate`), so an embedder gets
+them too; `n` and `m` are capped at `LE_MAX_N` (2^30). `tools/check_inputs.py`, part of
+`make check-all`, keeps this honest.
+
+### Checking the estimate's own assumptions
+
+`--check-invariants` reports conditions that make a reported cost describe something impossible.
+It changes nothing: the estimate, and the rest of the output, are byte for byte what they are
+without it. Each condition is a question the reference does not ask on the path in question.
+
+`Cost.sanity_check()` in the reference raises on a block size larger than the lattice it runs in
+(beta > d, and the same for eta), but only the primal attacks and `DualHybrid.__call__` call it:
+plain `dual()`, coded-BKW, Arora-GB and the dense sublattice attack never do. Two more
+conditions have no check anywhere. Coded-BKW's `ntop = max(n - #cod - #test - t1 b, 0)` clamps
+away a split that covers more coordinates than the secret has, and the dense sublattice attack
+averages block sizes over the runs where it succeeds, so where it rarely succeeds that average
+collapses towards zero and the attack looks cheap. Both are reported with their size
+(`coords_over_n`, `dsd_unaccounted`), because a coordinate or two over is inherent to the
+reference's `ntest` search while a hundred is not.
+
+```
+$ echo '{"id":"x","n":520,"q":885,"m":"oo","Xs":{"kind":"Binary"},"Xe":{"kind":"TUniform","b":6}}' \
+    | ./build/lest --check-invariants --attacks dual
+{"id": "x", "attack": "dual", ..., "cost": {..., "beta": 821, "d": 739},
+ "warnings": ["block size exceeds the lattice dimension (beta > d)"]}
+```
+
+That cost is the reference's own, to the last bit. What the flag adds is that it comes from
+running BKZ with block size 821 in a lattice of dimension 739. [`docs/invariants.md`](docs/invariants.md) lists what
+the datasets report and what each case means; `tools/check_invariants.py` keeps the list current.
+
 ## What is covered
 
 | estimator | attacks | not ported |
@@ -158,13 +195,17 @@ explains what exact agreement took.
 
 ```
 include/, src/    the library and the lest command-line tool
-tests/            unit tests for the numerical routines, with reference values (tests/data/)
-tools/            checkers comparing lest with the reference, reproduce.sh, fetch_reference.sh
+tests/            unit tests for the numerical routines, with reference values (tests/data/),
+                  and the library's input-validation invariants (test_validate.c)
+tools/            checkers comparing lest with the reference, a unit test of the comparator
+                  itself (check_comparator.py), the malformed-input check (check_inputs.py),
+                  the invariant report (check_invariants.py), reproduce.sh, fetch_reference.sh
 validation/       reference datasets: LWE (main and two held-out sets), NTRU, SIS
 benchmarks/       time and memory against the reference, and a profile of the reference
 studies/          faithful versus corrected estimates; HE Standard security curves
 scripts/          the scripts that produced the data (most need SageMath)
-docs/             faithfulness notes, known defects of the reference, dataset format
+docs/             faithfulness notes, known defects of the reference, dataset format,
+                  what --check-invariants reports (invariants.md)
 python/           Python wrapper
 ```
 

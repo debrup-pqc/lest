@@ -185,6 +185,10 @@ static le_cost bkw_cost(bkw_ctx *c, int64_t t2, int64_t b)
         return cost;
     }
     double *N = malloc((size_t)(t2 + 1) * sizeof *N);
+    if (!N) {
+        c->error = "out of memory";
+        return cost;
+    }
     double ncod = 0;
     for (int64_t i = 1; i <= t2; i++) {
         N[i] = bkw_N_exact(c, i, ell, ntest, b);
@@ -312,11 +316,12 @@ static bool bkw_amplify_m(bkw_ctx *c, const le_params *orig, double log2_m, le_p
     *out = *orig;
     if (log2_m <= le_log2(orig->m) || isinf(orig->m)) return true;
     if (orig->Xe.mean != 0) {
-        c->error = "NotImplementedError: Amplifying for mu != 0 not implemented.";
+        c->error = "NotImplementedError: Amplifying for \u03bc\u22600 not implemented.";
         return false;
     }
     if (isinf(log2_m)) {
-        c->error = "OverflowError: cannot amplify to infinitely many samples";
+        /* the reference reaches ceil(log(m, 2.0)) with m = oo, and Sage's ceil raises */
+        c->error = "ValueError: Calling ceil() on infinity or NaN";
         return false;
     }
     int64_t kmax = (int64_t)ceil(log2_m);
@@ -337,7 +342,8 @@ static bool bkw_amplify_m(bkw_ctx *c, const le_params *orig, double log2_m, le_p
 le_result le_coded_bkw(const le_params *params)
 {
     le_params p = *params;
-    if (!le_params_normalize(&p)) return le_result_error("InsufficientSamplesError: m < 1");
+    const char *bad = le_params_prepare(&p);
+    if (bad) return le_result_error(bad);
 
     le_params cur = p;
     for (int round = 0; round < 64; round++) {

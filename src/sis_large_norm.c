@@ -171,6 +171,8 @@ static le_cost ln_cost(ln_ctx *c, int64_t beta)
 
 le_result le_sis_large_norm(const le_sis_params *p, le_rc model)
 {
+    const char *bad = le_sis_params_validate(p);
+    if (bad) return le_result_error(bad);
     if (p->infinity_norm)
         return le_result_error("NotImplementedError: This attack is only available for the euclidean norm.");
     if (p->length_bound <= p->q) return le_result_from_cost(le_cost_inf());

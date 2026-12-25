@@ -1,6 +1,7 @@
 """
-Every comparison with the committed reference data, as `make check-all` runs it (after the unit
-tests), for builds without make, e.g. MSVC through CMake.
+Every comparison with the committed reference data, plus the malformed-input check, as
+`make check-all` runs them (after the unit tests), for builds without make, e.g. MSVC through
+CMake.
 
 Usage:  python3 tools/check_all.py [--lest build/lest]
 """
@@ -12,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = [
+    ["check_comparator.py"],
     ["check.py"],
     ["check.py", "--dataset", "validation/lwe-heldout-1"],
     ["check.py", "--dataset", "validation/lwe-heldout-2"],
@@ -20,6 +22,8 @@ CHECKS = [
     ["check_ntru_sis.py", "ntru", "--dataset", "validation/ntru-dev"],
     ["check_ntru_sis.py", "ntru", "--dataset", "validation/ntru-heldout"],
     ["check_ntru_sis.py", "sis", "--dataset", "validation/sis-large-norm"],
+    ["check_inputs.py"],
+    ["check_invariants.py"],
 ]
 
 
@@ -30,7 +34,10 @@ def main():
     failed = []
     for check in CHECKS:
         print("==", " ".join(check), flush=True)
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / check[0]), *check[1:], "--lest", args.lest], cwd=ROOT)
+        argv = [sys.executable, str(ROOT / "tools" / check[0]), *check[1:]]
+        if check[0] != "check_comparator.py":      # a unit test of the comparator; it runs no lest
+            argv += ["--lest", args.lest]
+        r = subprocess.run(argv, cwd=ROOT)
         if r.returncode != 0:
             failed.append(" ".join(check))
     for f in failed:

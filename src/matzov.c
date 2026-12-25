@@ -182,7 +182,8 @@ static le_cost matzov_cost(const le_params *P, const secret_consts *S, le_rc mod
 le_result le_dual_hybrid(const le_params *params, le_rc model)
 {
     le_params P = *params;
-    if (!le_params_normalize(&P)) return le_result_error("InsufficientSamplesError: m < 1");
+    const char *bad = le_params_prepare(&P);
+    if (bad) return le_result_error(bad);
     secret_consts S = secret_constants(&P.Xs);
 
     ear rp, re, rf;

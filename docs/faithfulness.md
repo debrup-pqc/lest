@@ -59,6 +59,18 @@ reproduced in part:
    expansion where the answer is forced (no negative term possible, or m larger than the
    coefficient it is subtracted from). `tests/test_gb.c` checks 400 cases against the reference.
 
+   The series is exact; the equation count is not. `le_gb_dreg` takes it as a double, while the
+   reference's is an exact integer that can run past 2^53: for an instance with unboundedly many
+   samples it is the floor of a 256-bit real, and we have seen counts near 2^60 in
+   `validation/lwe/` (`fhe-00738`). The first negative coefficient is the same unless a
+   coefficient of the rest of the series falls within one unit in the last place of the count --
+   a few hundred, next to numbers of that size -- of it; `le_gb_dreg(100, 15, binomial(114, 15) + 1, 0)`
+   is such a case, and returns 16 where the exact count gives 15. No row of any dataset is
+   affected, and the agreement of `tests/test_gb.c` is evidence for the shapes that occur, but
+   this is the one place where lest's Arora-GB arithmetic is not exact end to end. Fixing it
+   means carrying the sample count at the precision the reference computes it with, not just
+   the series.
+
 9. **Sage's `sqrt` of a large Python int.** The MITM primal hybrid takes `sqrt` of the search
    space, a Python int. For values in [2^62, 2^63) Sage passes it to pynac as a C `long`, whose
    simplification to c·√d drops the cofactor left after trial division by the first 2000 primes

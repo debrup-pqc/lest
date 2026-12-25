@@ -83,7 +83,8 @@ le_cost le_usvp_gsa(const le_params *p, le_rc model)
 le_result le_primal_usvp(const le_params *params, le_rc model)
 {
     le_params p = *params;
-    if (!le_params_normalize(&p)) return le_result_error("InsufficientSamplesError: m < 1");
+    const char *bad = le_params_prepare(&p);
+    if (bad) return le_result_error(bad);
     return le_result_from_cost(le_usvp_gsa(&p, model));
 }
 
@@ -207,7 +208,8 @@ static le_cost bdd_cost(const le_params *p, le_rc model, int64_t beta, double m,
 le_result le_primal_bdd(const le_params *params, le_rc model)
 {
     le_params p = *params;
-    if (!le_params_normalize(&p)) return le_result_error("InsufficientSamplesError: m < 1");
+    const char *bad = le_params_prepare(&p);
+    if (bad) return le_result_error(bad);
     double m = embedding_m(&p);
 
     /* step 0: the uSVP estimate bounds the block size */
@@ -254,11 +256,24 @@ static double log2_binomial(double n, double k)
 /* prob.mitm_babai_probability on the GSA profile: log2 of the "e-admissibility" probability */
 static double mitm_babai_log2(int64_t d, double log2_delta, double log2_vol, double stddev)
 {
+    /*
+     * log2 of erf(x) - (1 - exp(-x^2)) / (x sqrt(pi)) for tiny x. Sage evaluates the factor at
+     * 53 bits like this, but over reals with an unbounded exponent, so x itself never
+     * disappears. Here it is a double: once r_i is small enough that x underflows to zero the
+     * expression becomes 0/0, and the NaN would be read as "this block size is infeasible",
+     * which is how the reference's *other* NaN (GSL's beta CDF, docs/reference-defects.md item
+     * 2) must be read -- but not this one, where the reference has an ordinary tiny
+     * probability. At 53 bits exp(-x^2) is exactly 1 and erf(x) is exactly 2x/sqrt(pi) long
+     * before that point, so the factor is 2x/sqrt(pi) and its log2 is this, with no underflow.
+     */
+    /* both loop-invariant, and the second is only needed on the branch that underflows */
+    const double log2_tiny = le_log2(2 / sqrt(M_PI)) - le_log2(stddev) - 0.5;
     double sum = 0;
     for (int64_t i = 0; i < d; i++) {
         double r_log = (d - 1 - 2 * i) * log2_delta + log2_vol / d;
         double x = exp2(r_log - 0.5) / stddev;          /* sqrt(r_i / 2) / stddev */
-        sum += le_log2(erf(x) - (1 - exp(-x * x)) / (x * sqrt(M_PI)));
+        if (x > 0) sum += le_log2(erf(x) - (1 - exp(-x * x)) / (x * sqrt(M_PI)));
+        else sum += r_log + log2_tiny;
     }
     return sum;
 }
@@ -272,6 +287,7 @@ typedef struct {
     int64_t hw;                /* Hamming weight of the secret */
     le_cost *cache;         /* cost_zeta by zeta */
     bool *cached;
+    const char *error;      /* set if an allocation failed; the result is then an error */
 } hybrid_ctx;
 
 /* PrimalHybrid.beta_params: everything about BKZ-beta that does not depend on the search space */
@@ -407,6 +423,10 @@ static le_cost hybrid_cost_zeta(hybrid_ctx *h, int64_t zeta)
      * goes up.
      */
     beta_params *memo = calloc((size_t)(h->max_beta + 3), sizeof *memo);
+    if (!memo) {            /* not cached: the caller reports the error */
+        h->error = "out of memory";
+        return le_cost_inf();
+    }
     le_cost cost = le_cost_inf();
     double log2_S = -INFINITY, log2_hit = -INFINITY;
     /*
@@ -480,7 +500,8 @@ static double hybrid_objective(double x, void *ctx)
 le_result le_primal_hybrid(const le_params *params, le_rc model, bool babai, bool mitm)
 {
     le_params p = *params;
-    if (!le_params_normalize(&p)) return le_result_error("InsufficientSamplesError: m < 1");
+    const char *bad = le_params_prepare(&p);
+    if (bad) return le_result_error(bad);
 
     le_cost baseline = le_usvp_gsa(&p, model);
     char err[160];
@@ -494,6 +515,7 @@ le_result le_primal_hybrid(const le_params *params, le_rc model, bool babai, boo
     h.mitm = mitm;
     h.max_beta = baseline.rop == INFINITY ? LE_MAX_BETA : baseline.beta;
     h.hw = le_nd_hamming_weight(&p.Xs);
+    h.error = NULL;
     h.cache = malloc((size_t)(p.n + 1) * sizeof *h.cache);
     h.cached = calloc((size_t)(p.n + 1), sizeof *h.cached);
     if (!h.cache || !h.cached) {
@@ -529,9 +551,11 @@ le_result le_primal_hybrid(const le_params *params, le_rc model, bool babai, boo
     /* scipy.optimize.minimize_scalar(method="bounded") with its default options; it rejects an
      * empty range, which the bisections above leave when no zeta has a finite cost */
     if (min_zeta > max_zeta) {
+        const char *failed = h.error;
         free(h.cache);
         free(h.cached);
-        return le_result_error("ValueError: The lower bound exceeds the upper bound.");
+        /* an allocation failure also empties the range: report that, not the empty range */
+        return le_result_error(failed ? failed : "ValueError: The lower bound exceeds the upper bound.");
     }
     int64_t zeta =(int64_t)le_fminbound(hybrid_objective, &h, (double)min_zeta, (double)max_zeta, 1e-5, 500, NULL);
     le_cost cost = hybrid_cost_zeta(&h, zeta);
@@ -547,7 +571,9 @@ le_result le_primal_hybrid(const le_params *params, le_rc model, bool babai, boo
     if (cost_min.rop < cost.rop) cost = cost_min;
     if (cost_max.rop < cost.rop) cost = cost_max;
 
+    const char *failed = h.error;
     free(h.cache);
     free(h.cached);
+    if (failed) return le_result_error(failed);
     return le_result_from_cost(cost);
 }
