@@ -1,7 +1,7 @@
 /*
  * lest: LWE, NTRU and SIS security estimates, a port of malb/lattice-estimator.
  *
- *   lest estimate [--rough] [--corrected] [--json] [--deny a,b] [--jobs N] [parameters]
+ *   lest estimate [--rough] [--corrected] [--json] [--check-invariants] [--deny a,b] [--jobs N] [parameters]
  *       All attacks of LWE.estimate() (or LWE.estimate.rough()) per parameter set, printed like
  *       the reference, with the cheapest attack marked. Parameters come from stdin as JSON
  *       lines, or from options:
@@ -10,13 +10,15 @@
  *       Uniform:a:b, UniformMod:q, SparseTernary:p:m, TUniform:b.
  *       --corrected replaces the reference's numerical defects by accurate computation
  *       (see le_set_corrected in include/lest.h); the default reproduces the reference.
+ *       --check-invariants reports conditions the reference does not check (src/invariants.c);
+ *       it never changes an estimate.
  *
- *   lest ntru [--json] [--cost-model M] [--corrected] [--deny a,b] [--jobs N] [--attacks a,b]
+ *   lest ntru [--json] [--cost-model M] [--corrected] [--check-invariants] [--deny a,b] [--jobs N] [--attacks a,b]
  *            [--n N --q Q --Xs DIST --Xe DIST [--type matrix|circulant|fixed]]
  *       NTRU.estimate(): usvp, dsd, bdd, bdd_hybrid, bdd_mitm_hybrid. JSON lines as below, plus
  *       "ntru_type"; m is set to n.
  *
- *   lest sis [--json] [--cost-model M] [--corrected] [--attack lattice|large_norm]
+ *   lest sis [--json] [--cost-model M] [--corrected] [--check-invariants] [--attack lattice|large_norm]
  *            [--n N --q Q --m M --bound B [--norm 2|oo]]
  *       SIS.estimate(): the lattice attack, and large_norm for Euclidean bounds above q.
  *
@@ -321,6 +323,9 @@ static void put_long(const char *key, int64_t v, bool *first)
     *first = false;
 }
 
+/* --check-invariants: report conditions the reference does not check (src/invariants.c) */
+static bool check_invariants = false;
+
 static void print_cost_json(const le_cost *c)
 {
     bool first = true;
@@ -359,7 +364,47 @@ static void print_cost_json(const le_cost *c)
 
 static const char *status_name[] = {"ok", "inf", "error"};
 
-static void print_result(const char *id, const char *attack, const le_result *r, double seconds)
+/* ", \"warnings\": [...]" when any holds and the mode is on, nothing otherwise */
+static void put_warnings_json(const le_params *p, const le_cost *c)
+{
+    if (!check_invariants) return;
+    uint32_t w = le_invariants(p, c);
+    if (!w) return;
+    /* the measured size of each condition, beside the names: these and "warnings" are the
+     * whole of what --check-invariants adds, and "cost" stays the reference's own fields */
+    if (w & LE_INV_BKW_COORDS)
+        printf(", \"coords_over_n\": %" PRId64, le_bkw_coords_over_n(p, c));
+    if (w & LE_INV_DSD_RESIDUAL)
+        printf(", \"dsd_unaccounted\": %.17g", c->dsd_remaining);
+    printf(", \"warnings\": [");
+    bool first = true;
+    for (int i = 0; i < LE_INV_COUNT; i++)
+        if (w & (1u << i)) {
+            printf("%s", first ? "" : ", ");
+            put_json_string(le_invariant_text(1u << i));
+            first = false;
+        }
+    printf("]");
+}
+
+/* one indented line per condition, for the human output */
+static void put_warnings_human(const le_params *p, const le_cost *c, const char *attack)
+{
+    if (!check_invariants) return;
+    uint32_t w = le_invariants(p, c);
+    for (int i = 0; i < LE_INV_COUNT; i++)
+        if (w & (1u << i)) {
+            printf("  ! %s: %s", attack, le_invariant_text(1u << i));
+            if ((1u << i) == LE_INV_BKW_COORDS)
+                printf(" by %" PRId64, le_bkw_coords_over_n(p, c));
+            if ((1u << i) == LE_INV_DSD_RESIDUAL)
+                printf(" (%.4g of it)", c->dsd_remaining);
+            printf("\n");
+        }
+}
+
+static void print_result(const char *id, const char *attack, const le_result *r, double seconds,
+                         const le_params *p)
 {
     printf("{\"id\": ");
     put_json_string(id);
@@ -373,6 +418,7 @@ static void print_result(const char *id, const char *attack, const le_result *r,
     }
     printf(", \"cost\": ");
     print_cost_json(&r->cost);
+    put_warnings_json(p, &r->cost);
     printf("}\n");
 }
 
@@ -500,7 +546,8 @@ static void print_provenance(le_rc model, bool rough)
            le_get_corrected() ? "corrected" : "faithful");
 }
 
-static void print_estimate(const char *id, const le_estimate_result *r, bool json, bool rough, le_rc model)
+static void print_estimate(const char *id, const le_estimate_result *r, bool json, bool rough,
+                           le_rc model, const le_params *p)
 {
     if (json) {
         printf("{\"id\": ");
@@ -519,7 +566,12 @@ static void print_estimate(const char *id, const le_estimate_result *r, bool jso
                 put_json_string(e->result.error);
                 printf("}");
             }
-            else { printf(", \"cost\": "); print_cost_json(&e->result.cost); printf("}"); }
+            else {
+                printf(", \"cost\": ");
+                print_cost_json(&e->result.cost);
+                put_warnings_json(p, &e->result.cost);
+                printf("}");
+            }
         }
         printf("}");
         if (r->best >= 0)
@@ -537,6 +589,7 @@ static void print_estimate(const char *id, const le_estimate_result *r, bool jso
         if (!e->shown) continue;
         printf("%s %-20s :: ", i == r->best ? "*" : " ", e->name);
         print_cost_human(e->name, &e->result.cost);
+        put_warnings_human(p, &e->result.cost, e->name);
     }
     if (r->best >= 0)
         printf("  security: 2^%.1f (%s)\n", r->e[r->best].result.cost.rop, r->e[r->best].name);
@@ -609,6 +662,7 @@ static int estimate_main(int argc, char **argv)
             else { fprintf(stderr, "--cost-model: MATZOV or ADPS16\n"); return 2; }
         }
         else if (!strcmp(a, "--json")) json = true;
+        else if (!strcmp(a, "--check-invariants")) check_invariants = true;
         else if (!strcmp(a, "--deny") && has) opts.deny = argv[++i];
         else if (!strcmp(a, "--jobs") && has) opts.jobs = atoi(argv[++i]);
         else if (!strcmp(a, "--n") && has) n = argv[++i];
@@ -618,7 +672,7 @@ static int estimate_main(int argc, char **argv)
         else if (!strcmp(a, "--Xe") && has) Xe = argv[++i];
         else if (!strcmp(a, "--id") && has) id = argv[++i];
         else {
-            fprintf(stderr, "usage: %s estimate [--rough] [--corrected] [--cost-model MATZOV|ADPS16] [--json] [--deny a,b] [--jobs N]\n"
+            fprintf(stderr, "usage: %s estimate [--rough] [--corrected] [--cost-model MATZOV|ADPS16] [--json] [--check-invariants] [--deny a,b] [--jobs N]\n"
                             "         [--n N --q Q [--m M|oo] --Xs DIST --Xe DIST [--id NAME]] [< params.jsonl]\n", argv[0]);
             return 2;
         }
@@ -666,7 +720,7 @@ static int estimate_main(int argc, char **argv)
             bad = 1;
             continue;
         }
-        print_estimate(pid, &r, json, opts.rough, opts.model);
+        print_estimate(pid, &r, json, opts.rough, opts.model, &p);
         fflush(stdout);
     }
     free(line);
@@ -728,6 +782,7 @@ static int ntru_main(int argc, char **argv)
             else { fprintf(stderr, "--cost-model: MATZOV or ADPS16\n"); return 2; }
         }
         else if (!strcmp(a, "--json")) json = true;
+        else if (!strcmp(a, "--check-invariants")) check_invariants = true;
         else if (!strcmp(a, "--attacks") && has) attacks = argv[++i];
         else if (!strcmp(a, "--deny") && has) opts.deny = argv[++i];
         else if (!strcmp(a, "--jobs") && has) opts.jobs = atoi(argv[++i]);
@@ -738,7 +793,7 @@ static int ntru_main(int argc, char **argv)
         else if (!strcmp(a, "--type") && has) type = argv[++i];
         else if (!strcmp(a, "--id") && has) id = argv[++i];
         else {
-            fprintf(stderr, "usage: %s ntru [--corrected] [--cost-model MATZOV|ADPS16] [--json] [--deny a,b] [--jobs N]\n"
+            fprintf(stderr, "usage: %s ntru [--corrected] [--cost-model MATZOV|ADPS16] [--json] [--check-invariants] [--deny a,b] [--jobs N]\n"
                             "         [--attacks usvp,dsd,bdd,bdd_hybrid,bdd_mitm_hybrid]\n"
                             "         [--n N --q Q --Xs DIST --Xe DIST [--type matrix|circulant|fixed] [--id NAME]] [< ntru.jsonl]\n",
                     argv[0]);
@@ -778,7 +833,7 @@ static int ntru_main(int argc, char **argv)
             for (char *a = strtok(list, ","); a; a = strtok(NULL, ",")) {
                 double t0 = now();
                 le_result r = le_ntru_attack(&p, a, opts.model);
-                print_result(pid, a, &r, now() - t0);
+                print_result(pid, a, &r, now() - t0, &p.p);
             }
         } else {
             le_estimate_result r;
@@ -787,7 +842,7 @@ static int ntru_main(int argc, char **argv)
                 bad = 1;
                 continue;
             }
-            print_estimate(pid, &r, json, false, opts.model);
+            print_estimate(pid, &r, json, false, opts.model, &p.p);
         }
         fflush(stdout);
     }
@@ -828,6 +883,7 @@ static int sis_main(int argc, char **argv)
         const char *a = argv[i];
         bool has = i + 1 < argc;
         if (!strcmp(a, "--json")) json = true;
+        else if (!strcmp(a, "--check-invariants")) check_invariants = true;
         else if (!strcmp(a, "--corrected")) le_set_corrected(true);
         else if (!strcmp(a, "--cost-model") && has) {
             const char *mname = argv[++i];
@@ -852,7 +908,7 @@ static int sis_main(int argc, char **argv)
             if (strcmp(attack, "lattice") && strcmp(attack, "large_norm")) { fprintf(stderr, "--attack: lattice or large_norm\n"); return 2; }
         }
         else {
-            fprintf(stderr, "usage: %s sis [--json] [--cost-model MATZOV|ADPS16] [--corrected] [--attack lattice|large_norm]\n"
+            fprintf(stderr, "usage: %s sis [--json] [--cost-model MATZOV|ADPS16] [--corrected] [--check-invariants] [--attack lattice|large_norm]\n"
                             "         [--n N --q Q --m M --bound B [--norm 2|oo] [--id NAME]] [< sis.jsonl]\n", argv[0]);
             return 2;
         }
@@ -891,7 +947,7 @@ static int sis_main(int argc, char **argv)
             le_result r = !strcmp(names[a], "large_norm") ? le_sis_large_norm(&p, model) : le_sis_lattice(&p, model);
             double dt = now() - t0;
             if (json) {
-                print_result(pid, names[a], &r, dt);
+                print_result(pid, names[a], &r, dt, NULL);   /* SIS has no LWE instance */
             } else if (r.status == LE_ERROR) {
                 printf("  %-10s :: failed: %s\n", names[a], r.error);
             } else {
@@ -930,13 +986,15 @@ int main(int argc, char **argv)
     for (int i = 1; i < argc; i++) {
         if (!strcmp(argv[i], "--corrected")) {
             le_set_corrected(true);
+        } else if (!strcmp(argv[i], "--check-invariants")) {
+            check_invariants = true;
         } else if (!strcmp(argv[i], "--attacks") && i + 1 < argc) {
             snprintf(attacks, sizeof attacks, "%s", argv[++i]);
         } else {
             fprintf(stderr, "usage: %s estimate [options]    LWE.estimate()\n"
                             "       %s ntru [options]        NTRU.estimate()\n"
                             "       %s sis [options]         SIS.estimate()\n"
-                            "       %s [--attacks usvp,bdd,...] < params.jsonl\n"
+                            "       %s [--attacks usvp,bdd,...] [--corrected] [--check-invariants] < params.jsonl\n"
                             "       %s --version\n"
                             "Run a subcommand with --help for its options; see README.md.\n",
                     argv[0], argv[0], argv[0], argv[0], argv[0]);
@@ -973,7 +1031,7 @@ int main(int argc, char **argv)
                 r.status = LE_ERROR;
                 snprintf(r.error, sizeof r.error, "%s", unusable);
             }
-            print_result(id, a, &r, now() - t0);
+            print_result(id, a, &r, now() - t0, &p);
         }
     }
     free(line);

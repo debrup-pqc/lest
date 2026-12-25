@@ -20,6 +20,23 @@ static void check(bool ok, const char *what)
     }
 }
 
+/* le_cost_inf() is internal; an absent field is NAN for a double and -1 for an integer */
+static le_cost empty_cost(void)
+{
+    le_cost c;
+    c.rop = INFINITY;
+    c.red = c.svp = c.mem = c.m = c.repetitions = c.guess = c.N = c.S = c.prob = c.sieve
+          = c.delta = NAN;
+    c.beta = c.d = c.eta = c.p = c.zeta = c.t = c.beta_ = -1;
+    c.dreg = -1;
+    c.b = c.t1 = c.t2 = c.ell = c.n_cod = c.n_top = c.n_test = -1;
+    c.rop_low = -INFINITY;
+    c.beta_real = NAN;
+    c.ell_q = -1;
+    c.dsd_remaining = NAN;
+    return c;
+}
+
 /* a parameter set that is fine, as a starting point to break in one place at a time */
 static le_params good(void)
 {
@@ -192,6 +209,79 @@ int main(void)
           "CenteredBinomial(515) is the true density");
     check(fabs(le_nd_tuniform(512).stddev / 7.741001517595157e+153 - 1) < 1e-13,
           "TUniform(512) is the true standard deviation");
+
+    /*
+     * ---- the invariants --check-invariants reports (src/invariants.c) ----
+     * A cost built by hand for each condition, so the logic is pinned here rather than by
+     * whichever parameter sets happen to trip it. These never change an estimate.
+     */
+    {
+        le_params p = good();
+        p.n = 512;
+        p.m = 4096;
+        le_cost c = empty_cost();
+
+        /* an attack that does not apply has no configuration to be wrong */
+        check(le_invariants(&p, &c) == 0, "an infinite cost reports nothing");
+
+        c.rop = 128;
+        check(le_invariants(&p, &c) == 0, "a plain cost reports nothing");
+
+        c.beta = 400; c.d = 300;
+        check(le_invariants(&p, &c) == LE_INV_BETA_GT_D, "beta > d");
+        c.beta = 300;
+        check(le_invariants(&p, &c) == 0, "beta == d is not a violation");
+
+        c.eta = 301;
+        check(le_invariants(&p, &c) == LE_INV_ETA_GT_D, "eta > d");
+        c.eta = -1;
+
+        /* the dense sublattice attack's average block size is a double and leaves beta unset */
+        c.beta = -1; c.beta_real = 400.5;
+        check(le_invariants(&p, &c) == LE_INV_BETA_GT_D, "an average block size over d");
+        c.beta_real = NAN; c.beta = 100;
+
+        /* coded-BKW: 4 steps of 8 coordinates, 200 coded, 300 tested = 532 > 512 */
+        c.b = 8; c.t1 = 4; c.n_cod = 200; c.n_test = 300;
+        check(le_invariants(&p, &c) == LE_INV_BKW_COORDS, "coded-BKW splits past n");
+        /* the amount is reported too: a coordinate or two is the ntest search, 20 is not */
+        check(le_bkw_coords_over_n(&p, &c) == 20, "the size of the overshoot");
+        c.n_test = 280;                               /* exactly 512 */
+        check(le_invariants(&p, &c) == 0, "a split that exactly covers n is not a violation");
+        check(le_bkw_coords_over_n(&p, &c) == 0, "and overshoots by nothing");
+        c.b = c.t1 = c.n_cod = c.n_test = -1;
+
+        /*
+         * A cost's m is the oracle calls the attack makes in total, not a simultaneous demand:
+         * coded-BKW amplifies the instance until its requirement fits and Arora-GB multiplies
+         * by its repetitions, so both pass params.m legitimately. There is deliberately no
+         * check for it; an earlier one reported hundreds of rows that were not wrong.
+         */
+        c.m = 13;                                     /* 2^13 = 8192, against params.m = 4096 */
+        check(le_invariants(&p, &c) == 0, "samples past params.m are not a violation");
+        c.m = NAN;
+
+        /* the dense sublattice walk's unaccounted probability */
+        c.dsd_remaining = 0.0005;
+        check(le_invariants(&p, &c) == 0, "a walk that ran to the 0.001 cut-off");
+        c.dsd_remaining = 0.9998;
+        check(le_invariants(&p, &c) == LE_INV_DSD_RESIDUAL, "a walk that left the attack unaccounted");
+
+        /* several at once, and every bit has a description */
+        c.beta = 400;
+        check(le_invariants(&p, &c) == (LE_INV_BETA_GT_D | LE_INV_DSD_RESIDUAL), "two at once");
+        for (int i = 0; i < LE_INV_COUNT; i++)
+            check(le_invariant_text(1u << i) != NULL, "every flag has a description");
+        check(le_invariant_text(1u << LE_INV_COUNT) == NULL, "an unknown flag has none");
+
+        /* SIS has no LWE instance: the checks that need one are skipped, the rest still apply */
+        le_cost sc = empty_cost();
+        sc.rop = 64; sc.beta = 400; sc.d = 300;
+        check(le_invariants(NULL, &sc) == LE_INV_BETA_GT_D, "beta > d without an instance");
+        sc.m = 13;
+        check(le_invariants(NULL, &sc) == LE_INV_BETA_GT_D, "the sample check needs an instance");
+        check(le_invariants(&p, NULL) == 0, "no cost, nothing to report");
+    }
 
     printf("validate: %s\n", fails ? "FAILED" : "all input checks pass");
     return fails != 0;

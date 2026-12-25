@@ -254,6 +254,7 @@ le_result le_ntru_dsd(const le_ntru_params *params, le_rc model)
     cost.delta = le_delta(average_beta);
     cost.beta_real = average_beta;
     cost.d = m;
+    cost.dsd_remaining = remaining;                     /* for le_invariants, unused otherwise */
     if (cost.rop > 10000) cost.rop = INFINITY;          /* Cost.sanity_check */
     return le_result_from_cost(cost);
 }

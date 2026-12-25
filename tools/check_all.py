@@ -23,6 +23,7 @@ CHECKS = [
     ["check_ntru_sis.py", "ntru", "--dataset", "validation/ntru-heldout"],
     ["check_ntru_sis.py", "sis", "--dataset", "validation/sis-large-norm"],
     ["check_inputs.py"],
+    ["check_invariants.py"],
 ]
 
 

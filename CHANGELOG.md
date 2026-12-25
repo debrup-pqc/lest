@@ -29,6 +29,17 @@ one way, which the comparator must report. The previous comparator passes 16 of 
   unbounded, and escapes strings in its JSON output (identifiers come from the input, and the
   reader now decodes JSON escapes so that a string survives the round trip).
 
+### Checking the estimate's own assumptions
+
+`--check-invariants` (new, on all three subcommands) reports conditions that make a reported
+cost describe something impossible. It changes nothing: with the flag off, the output is byte
+for byte what it was. `Cost.sanity_check()` in the reference raises on beta > d and eta > d, but
+only the primal attacks and `DualHybrid.__call__` call it; coded-BKW's `ntop` clamp hides a
+split covering more coordinates than the secret has; and the dense sublattice attack averages
+block sizes over the runs where it succeeds. See `docs/invariants.md` for what the datasets
+report. No estimate is affected, and lest matches the reference on every row concerned: these
+are questions the reference does not ask, not places lest differs from it.
+
 ### Numerics
 
 - **The MITM primal hybrid produced NaN probabilities** where the reference has ordinary tiny

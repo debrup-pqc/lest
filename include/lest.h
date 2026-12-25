@@ -121,7 +121,39 @@ typedef struct {
                                                     integer (NAN otherwise; beta is then -1) */
     int64_t ell_q;                                  /* SIS large_norm: index of the projected
                                                     sublattice (number of q-vectors + 1) */
+    double dsd_remaining;                        /* NTRU dsd: probability left unaccounted when
+                                                    the block-size walk ended (NAN otherwise) */
 } le_cost;
+
+/* ---- invariant reporting (invariants.c) ----------------------------------------------- */
+
+/*
+ * The reference checks beta <= d and eta <= d in Cost.sanity_check, but only the primal attacks
+ * and DualHybrid.__call__ call it: plain dual(), coded-BKW, Arora-GB and the dense sublattice
+ * attack never do. Two further conditions have no check anywhere: coded-BKW clamps a negative
+ * ntop to zero, hiding a split that covers more coordinates than the secret has, and the dense
+ * sublattice attack averages block sizes over the cases where it succeeds without reporting the
+ * probability it never accounted for.
+ *
+ * le_invariants reports which of these hold for a cost, as a bitmask. It changes nothing: lest
+ * reproduces the reference including where the reference does not look, and this says where
+ * that is. `lest --check-invariants` prints it.
+ */
+enum {
+    LE_INV_BETA_GT_D    = 1u << 0,
+    LE_INV_ETA_GT_D     = 1u << 1,
+    LE_INV_BKW_COORDS   = 1u << 2,
+    LE_INV_DSD_RESIDUAL = 1u << 3,
+    LE_INV_COUNT        = 4
+};
+
+uint32_t le_invariants(const le_params *params, const le_cost *cost);
+/* How many coordinates coded-BKW's split runs past n, or 0. The reference's ntest search aims
+ * for ntop = 0 and takes the nearest integer either side, so a coordinate or two over is
+ * inherent to it; the number is what tells a small overshoot from a real one. */
+int64_t le_bkw_coords_over_n(const le_params *params, const le_cost *cost);
+/* A description of one bit, or NULL if `bit` is not a single known flag. */
+const char *le_invariant_text(uint32_t bit);
 
 typedef enum { LE_OK = 0, LE_INF = 1, LE_ERROR = 2 } le_status;
 
