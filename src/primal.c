@@ -256,11 +256,24 @@ static double log2_binomial(double n, double k)
 /* prob.mitm_babai_probability on the GSA profile: log2 of the "e-admissibility" probability */
 static double mitm_babai_log2(int64_t d, double log2_delta, double log2_vol, double stddev)
 {
+    /*
+     * log2 of erf(x) - (1 - exp(-x^2)) / (x sqrt(pi)) for tiny x. Sage evaluates the factor at
+     * 53 bits like this, but over reals with an unbounded exponent, so x itself never
+     * disappears. Here it is a double: once r_i is small enough that x underflows to zero the
+     * expression becomes 0/0, and the NaN would be read as "this block size is infeasible",
+     * which is how the reference's *other* NaN (GSL's beta CDF, docs/reference-defects.md item
+     * 2) must be read -- but not this one, where the reference has an ordinary tiny
+     * probability. At 53 bits exp(-x^2) is exactly 1 and erf(x) is exactly 2x/sqrt(pi) long
+     * before that point, so the factor is 2x/sqrt(pi) and its log2 is this, with no underflow.
+     */
+    /* both loop-invariant, and the second is only needed on the branch that underflows */
+    const double log2_tiny = le_log2(2 / sqrt(M_PI)) - le_log2(stddev) - 0.5;
     double sum = 0;
     for (int64_t i = 0; i < d; i++) {
         double r_log = (d - 1 - 2 * i) * log2_delta + log2_vol / d;
         double x = exp2(r_log - 0.5) / stddev;          /* sqrt(r_i / 2) / stddev */
-        sum += le_log2(erf(x) - (1 - exp(-x * x)) / (x * sqrt(M_PI)));
+        if (x > 0) sum += le_log2(erf(x) - (1 - exp(-x * x)) / (x * sqrt(M_PI)));
+        else sum += r_log + log2_tiny;
     }
     return sum;
 }

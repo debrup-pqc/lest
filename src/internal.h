@@ -126,6 +126,17 @@ le_short_vectors le_rc_short_vectors(le_rc model, int64_t beta, int64_t d, doubl
  * `budget` (may be NULL) is the number of limb operations still allowed; it is decremented.
  * Returns the degree, -1 if no coefficient is negative, -2 if the budget ran out.
  */
+/*
+ * Degree of regularity: the index of the first negative coefficient of
+ * (1 - z^d1)^m1 (1 - z^d2)^n / (1 - z)^n, or -1 if there is none, -2 if the exact expansion ran
+ * past *budget.
+ *
+ * The series is expanded exactly, but the equation count m1_value arrives as a double, and the
+ * reference's is an exact integer that can run past 2^53 (floor of a 256-bit real, for an
+ * instance with unboundedly many samples). The first negative coefficient is then the same
+ * unless some coefficient of the rest of the series falls within one unit in the last place of
+ * m1 -- a few hundred, next to numbers of 2^60 -- of it. See docs/faithfulness.md, item 9.
+ */
 int64_t le_gb_dreg(int64_t n, int64_t d1, double m1_value, int64_t d2, double *budget);
 
 /* sqrt of a Python int as Sage computes it, as log2 (primal.c); see the comment there */

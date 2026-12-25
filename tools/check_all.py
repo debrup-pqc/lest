@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CHECKS = [
+    ["check_comparator.py"],
     ["check.py"],
     ["check.py", "--dataset", "validation/lwe-heldout-1"],
     ["check.py", "--dataset", "validation/lwe-heldout-2"],
@@ -32,7 +33,10 @@ def main():
     failed = []
     for check in CHECKS:
         print("==", " ".join(check), flush=True)
-        r = subprocess.run([sys.executable, str(ROOT / "tools" / check[0]), *check[1:], "--lest", args.lest], cwd=ROOT)
+        argv = [sys.executable, str(ROOT / "tools" / check[0]), *check[1:]]
+        if check[0] != "check_comparator.py":      # a unit test of the comparator; it runs no lest
+            argv += ["--lest", args.lest]
+        r = subprocess.run(argv, cwd=ROOT)
         if r.returncode != 0:
             failed.append(" ".join(check))
     for f in failed:

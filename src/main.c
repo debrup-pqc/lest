@@ -89,16 +89,104 @@ static const char *json_get(const char *obj, const char *key)
     return NULL;
 }
 
-/* copies a string or bare token value into buf */
+/* one \uXXXX escape as a code point, or -1 */
+static int json_hex4(const char *s)
+{
+    int v = 0;
+    for (int i = 0; i < 4; i++) {
+        int c = (unsigned char)s[i], d;
+        if (c >= '0' && c <= '9') d = c - '0';
+        else if (c >= 'a' && c <= 'f') d = c - 'a' + 10;
+        else if (c >= 'A' && c <= 'F') d = c - 'A' + 10;
+        else return -1;
+        v = v * 16 + d;
+    }
+    return v;
+}
+
+/* appends a code point to buf as UTF-8; false if it does not fit */
+static bool json_put_utf8(char *buf, size_t n, size_t *len, unsigned cp)
+{
+    char tmp[4];
+    size_t k;
+    if (cp < 0x80) { tmp[0] = (char)cp; k = 1; }
+    else if (cp < 0x800) {
+        tmp[0] = (char)(0xC0 | (cp >> 6)); tmp[1] = (char)(0x80 | (cp & 0x3F)); k = 2;
+    } else if (cp < 0x10000) {
+        tmp[0] = (char)(0xE0 | (cp >> 12)); tmp[1] = (char)(0x80 | ((cp >> 6) & 0x3F));
+        tmp[2] = (char)(0x80 | (cp & 0x3F)); k = 3;
+    } else {
+        tmp[0] = (char)(0xF0 | (cp >> 18)); tmp[1] = (char)(0x80 | ((cp >> 12) & 0x3F));
+        tmp[2] = (char)(0x80 | ((cp >> 6) & 0x3F)); tmp[3] = (char)(0x80 | (cp & 0x3F)); k = 4;
+    }
+    if (*len + k + 1 > n) return false;
+    memcpy(buf + *len, tmp, k);
+    *len += k;
+    return true;
+}
+
+/*
+ * Copies a value into buf: a bare token verbatim, a string with its escapes decoded, so that what
+ * is stored is the string itself and not its spelling. (Writing it back out escapes it again;
+ * leaving escapes in would double them.) False if the value does not fit or is not a well-formed
+ * string, rather than storing something that is not what was written.
+ */
 static bool json_token(const char *v, char *buf, size_t n)
 {
     if (!v) return false;
     const char *end = skip_value(v);
-    if (*v == '"') { v++; end--; }
-    while (end > v && (end[-1] == ' ' || end[-1] == '\n' || end[-1] == '\r')) end--;
-    size_t len = (size_t)(end - v);
-    if (len + 1 > n) return false;
-    memcpy(buf, v, len);
+    if (*v != '"') {           /* a bare token: a number, true/false/null */
+        while (end > v && (end[-1] == ' ' || end[-1] == '\n' || end[-1] == '\r')) end--;
+        size_t len = (size_t)(end - v);
+        if (len + 1 > n) return false;
+        memcpy(buf, v, len);
+        buf[len] = 0;
+        return true;
+    }
+    if (end <= v + 1 || end[-1] != '"') return false;       /* unterminated */
+    size_t len = 0;
+    for (const char *s = v + 1; s < end - 1; s++) {
+        if (*s != '\\') {
+            if ((unsigned char)*s < 0x20) return false;     /* a raw control character */
+            if (len + 2 > n) return false;
+            buf[len++] = *s;
+            continue;
+        }
+        if (s + 1 >= end - 1) return false;
+        char e = *++s;
+        if (e == 'u') {
+            if (s + 4 >= end - 1) return false;
+            int hi = json_hex4(s + 1);
+            if (hi < 0) return false;
+            s += 4;
+            unsigned cp = (unsigned)hi;
+            if (cp >= 0xD800 && cp < 0xDC00) {              /* a surrogate pair */
+                if (s + 6 >= end - 1 || s[1] != '\\' || s[2] != 'u') return false;
+                int lo = json_hex4(s + 3);
+                if (lo < 0xDC00 || lo > 0xDFFF) return false;
+                s += 6;
+                cp = 0x10000 + ((cp - 0xD800) << 10) + ((unsigned)lo - 0xDC00);
+            } else if (cp >= 0xDC00 && cp <= 0xDFFF) {
+                return false;                               /* a low surrogate on its own */
+            }
+            if (!json_put_utf8(buf, n, &len, cp)) return false;
+            continue;
+        }
+        char c;
+        switch (e) {
+        case '"': c = '"'; break;
+        case '\\': c = '\\'; break;
+        case '/': c = '/'; break;
+        case 'b': c = '\b'; break;
+        case 'f': c = '\f'; break;
+        case 'n': c = '\n'; break;
+        case 'r': c = '\r'; break;
+        case 't': c = '\t'; break;
+        default: return false;                              /* not a JSON escape */
+        }
+        if (len + 2 > n) return false;
+        buf[len++] = c;
+    }
     buf[len] = 0;
     return true;
 }
@@ -189,11 +277,39 @@ static bool parse_params(const char *line, le_params *p, char *id, size_t idlen)
 
 /* ---- output ----------------------------------------------------------------------------- */
 
+/*
+ * A string as a JSON value. Identifiers come from the input and error messages carry parameter
+ * values, so neither can be pasted in raw: one quote or backslash would make the line unparsable
+ * for every reader downstream.
+ */
+static void put_json_string(const char *s)
+{
+    putchar('"');
+    for (const unsigned char *c = (const unsigned char *)s; *c; c++) {
+        switch (*c) {
+        case '"':  fputs("\\\"", stdout); break;
+        case '\\': fputs("\\\\", stdout); break;
+        case '\n': fputs("\\n", stdout); break;
+        case '\r': fputs("\\r", stdout); break;
+        case '\t': fputs("\\t", stdout); break;
+        default:
+            if (*c < 0x20) printf("\\u%04x", *c);
+            else putchar((int)*c);
+        }
+    }
+    putchar('"');
+}
+
+/*
+ * A log2 quantity. An absent field (NAN) is left out; the two infinities are distinct values and
+ * are spelled differently: "oo" is a cost beyond any bound, "-oo" a quantity whose true value is
+ * zero (a log2 probability, say), which is not the same claim at all.
+ */
 static void put_log2(const char *key, double v, bool *first)
 {
     if (isnan(v)) return;
     printf("%s\"%s\": ", *first ? "" : ", ", key);
-    if (isinf(v)) printf("\"oo\"");
+    if (isinf(v)) printf(v > 0 ? "\"oo\"" : "\"-oo\"");
     else printf("%.17g", v);
     *first = false;
 }
@@ -245,10 +361,14 @@ static const char *status_name[] = {"ok", "inf", "error"};
 
 static void print_result(const char *id, const char *attack, const le_result *r, double seconds)
 {
-    printf("{\"id\": \"%s\", \"attack\": \"%s\", \"status\": \"%s\", \"seconds\": %.6g",
-           id, attack, status_name[r->status], seconds);
+    printf("{\"id\": ");
+    put_json_string(id);
+    printf(", \"attack\": \"%s\", \"status\": \"%s\", \"seconds\": %.6g",
+           attack, status_name[r->status], seconds);
     if (r->status == LE_ERROR) {
-        printf(", \"error\": \"%s\"}\n", r->error);
+        printf(", \"error\": ");
+        put_json_string(r->error);
+        printf("}\n");
         return;
     }
     printf(", \"cost\": ");
@@ -383,7 +503,9 @@ static void print_provenance(le_rc model, bool rough)
 static void print_estimate(const char *id, const le_estimate_result *r, bool json, bool rough, le_rc model)
 {
     if (json) {
-        printf("{\"id\": \"%s\", \"mode\": \"%s\", \"corrected\": %s, ", id, rough ? "rough" : "estimate",
+        printf("{\"id\": ");
+        put_json_string(id);
+        printf(", \"mode\": \"%s\", \"corrected\": %s, ", rough ? "rough" : "estimate",
                le_get_corrected() ? "true" : "false");
         print_provenance(model, rough);
         printf(", \"attacks\": {");
@@ -392,7 +514,11 @@ static void print_estimate(const char *id, const le_estimate_result *r, bool jso
             printf("%s\"%s\": {\"status\": \"%s\", \"shown\": %s, \"source\": \"%s\", \"seconds\": %.6g",
                    i ? ", " : "", e->name, status_name[e->result.status], e->shown ? "true" : "false",
                    attack_source(e->name), e->seconds);
-            if (e->result.status == LE_ERROR) printf(", \"error\": \"%s\"}", e->result.error);
+            if (e->result.status == LE_ERROR) {
+                printf(", \"error\": ");
+                put_json_string(e->result.error);
+                printf("}");
+            }
             else { printf(", \"cost\": "); print_cost_json(&e->result.cost); printf("}"); }
         }
         printf("}");

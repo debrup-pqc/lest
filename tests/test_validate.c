@@ -158,6 +158,41 @@ int main(void)
         check(le_sis_large_norm(&b, LE_RC_MATZOV).status == LE_ERROR, "sis: large_norm refuses n = 0");
     }
 
+    /*
+     * ---- the distributions stay usable over the whole range the API accepts ----
+     * Their constants passed through a double where the reference has exact integers, so the
+     * central binomial coefficient overflowed at eta ~ 512 (leaving a "density" of -inf, then
+     * NaN) and TUniform's variance at b = 512 (leaving an infinite standard deviation), both
+     * for parameters whose true values are perfectly ordinary. Checked as a property rather
+     * than at the two boundaries, so the next such cliff is caught wherever it is.
+     */
+    for (int64_t eta = 1; eta <= 1000; eta++) {
+        le_nd D = le_nd_centered_binomial(eta);
+        if (!(isfinite(D.stddev) && D.stddev > 0 && D.density > 0 && D.density < 1)) {
+            printf("FAIL: CenteredBinomial(%" PRId64 "): stddev %g, density %g\n",
+                   eta, D.stddev, D.density);
+            fails++;
+            break;
+        }
+    }
+    /* the density is 1 to the last bit well before b = 1000, so it is only bounded above */
+    for (int64_t b = 0; b <= 1000; b++) {
+        le_nd D = le_nd_tuniform(b);
+        if (!(isfinite(D.stddev) && D.stddev > 0 && D.density > 0 && D.density <= 1)) {
+            printf("FAIL: TUniform(%" PRId64 "): stddev %g, density %g\n", b, D.stddev, D.density);
+            fails++;
+            break;
+        }
+    }
+    /* the value below each cliff must not have moved: these come from the unchanged branch */
+    check(le_nd_centered_binomial(500).density == 0.97477498182164413, "CenteredBinomial(500) unchanged");
+    check(le_nd_tuniform(511).stddev == 3.8705007587975785e+153, "TUniform(511) unchanged");
+    /* and the values above it are the true ones, to the accuracy of the path below it */
+    check(fabs(le_nd_centered_binomial(515).density - 0.97514487006342554) < 1e-13,
+          "CenteredBinomial(515) is the true density");
+    check(fabs(le_nd_tuniform(512).stddev / 7.741001517595157e+153 - 1) < 1e-13,
+          "TUniform(512) is the true standard deviation");
+
     printf("validate: %s\n", fails ? "FAILED" : "all input checks pass");
     return fails != 0;
 }

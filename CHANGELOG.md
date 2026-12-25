@@ -2,8 +2,55 @@
 
 ## Unreleased
 
-Input validation and memory safety. No estimate changes: every comparison with the reference
-data gives the same answers as 0.4.0, row for row.
+Input validation, memory safety, and a stricter comparison with the reference. No estimate
+changes: every comparison with the reference data gives the same answers as 0.4.0, row for row.
+
+### The comparison with the reference
+
+The comparators passed results they should have rejected; an external audit demonstrated two
+such cases. `tools/check_comparator.py` (new, part of `make check-all`) is a unit test of
+`compare()` itself: 29 cases, each a reference row paired with a result that differs from it in
+one way, which the comparator must report. The previous comparator passes 16 of them.
+
+- **A cost of NaN compared equal to anything**, because `abs(a - b) > tol` is false for NaN. Both
+  sides are now checked for it.
+- **An attack that failed was never compared beyond its status**, so failing with a different
+  exception counted as agreement. The exception type is now compared. Two of lest's messages
+  were brought in line with the reference's in the process: `CodedBKW` on a secret with non-zero
+  mean now reports `μ≠0` as the reference spells it, and amplifying to infinitely many samples
+  now reports the reference's `ValueError: Calling ceil() on infinity or NaN` rather than an
+  `OverflowError` of its own.
+- **`delta`, `prob`, `prop` and `sieve` were not compared at all** — 13,000 field values across
+  the datasets, including the root-Hermite factor of every row that has one. They are now
+  compared, in the log2 domain where lest keeps them as log2.
+- `tools/check_sis.py` reused none of this and compared only `rop` and the integers; it now goes
+  through the same `compare()`.
+- lest writes `-oo` for a quantity whose value is zero, where it used to write `oo` as if it were
+  unbounded, and escapes strings in its JSON output (identifiers come from the input, and the
+  reader now decodes JSON escapes so that a string survives the round trip).
+
+### Numerics
+
+- **The MITM primal hybrid produced NaN probabilities** where the reference has ordinary tiny
+  ones: `sqrt(r_i / 2) / stddev` underflowed to zero in a double, leaving `0/0`, while Sage
+  evaluates the same 53-bit expression over reals with an unbounded exponent. That NaN was then
+  read as "this block size is infeasible", which is the right reading of the reference's *other*
+  NaN (GSL's beta CDF) but not of this one. It happens 5.9 million times over the main dataset.
+  The factor's log2 is now taken directly where x underflows, which is what the reference
+  computes. No reported cost changes: a NaN and an astronomically small probability were both
+  being rejected, by different routes.
+- **`CenteredBinomial(eta)` returned a density of -inf for eta >= 515, then NaN**, and
+  **`TUniform(b)` an infinite standard deviation for b >= 512**, because the central binomial
+  coefficient and the variance passed through a double where the reference has exact integers —
+  for parameters whose true values are perfectly ordinary. Both are now computed through their
+  logarithms past the point where the direct form overflows, to within 1.4e-14 of exact; below
+  it the original expression is kept, so no distribution in use moves by a bit.
+- Documented the one place Arora-GB is not exact end to end: the equation count reaches
+  `le_gb_dreg` as a double, and the reference's can exceed 2^53 (near 2^60 in `validation/lwe/`).
+  `le_gb_dreg(100, 15, binomial(114, 15) + 1, 0)` returns 16 where exact arithmetic gives 15. No
+  dataset row is affected (docs/faithfulness.md, item 8).
+
+### Input validation and memory safety
 
 - **Parameters are validated before they are estimated.** `le_params_validate`,
   `le_ntru_params_validate` and `le_sis_params_validate` are called by every attack entry point,

@@ -31,7 +31,21 @@ le_nd le_nd_centered_binomial(int64_t eta)
 {
     le_nd D = nd_base();
     D.stddev = sqrt(eta / 2.0);
-    D.density = 1 - round(binomial(2 * eta, eta)) * exp2(-2.0 * eta);
+    /*
+     * density = 1 - C(2eta, eta) / 4^eta, the probability of a non-zero coefficient. The
+     * reference evaluates it over the rationals; here the binomial coefficient passes through a
+     * double, which it outgrows at eta ~ 512 (and the product then becomes inf or NaN, giving a
+     * "density" of -inf where the true one is just under 1). Past that point the same quantity
+     * is computed through its logarithm, which holds for any eta; below it the original
+     * expression is kept, so the value does not move for any distribution in use.
+     */
+    double c = binomial(2 * eta, eta);
+    if (isfinite(c)) {
+        D.density = 1 - round(c) * exp2(-2.0 * eta);
+    } else {
+        double ln_p0 = lgamma(2.0 * eta + 1) - 2 * lgamma(eta + 1.0) - 2.0 * eta * M_LN2;
+        D.density = -expm1(ln_p0);
+    }
     D.lo = -eta;
     D.hi = eta;
     D.gaussian_like = true;
@@ -61,7 +75,13 @@ le_nd le_nd_uniform_mod(double q)
 le_nd le_nd_tuniform(int64_t b)
 {
     le_nd D = nd_base();
-    D.stddev = sqrt((exp2(2.0 * b + 1) + 1) / 6);
+    /*
+     * stddev = sqrt((2^(2b+1) + 1) / 6). The square overflows a double from b = 512 even though
+     * its square root is representable to b = 1023, so above that the root is taken in the
+     * exponent instead (where the + 1 is far below the last bit and drops out exactly).
+     */
+    double v = exp2(2.0 * b + 1);
+    D.stddev = isfinite(v) ? sqrt((v + 1) / 6) : exp2((2.0 * b + 1 - le_log2(6.0)) / 2);
     D.lo = -exp2(b);
     D.hi = exp2(b);
     D.density = 1 - 1 / exp2(b + 1.0);

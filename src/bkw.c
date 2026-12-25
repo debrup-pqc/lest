@@ -316,11 +316,12 @@ static bool bkw_amplify_m(bkw_ctx *c, const le_params *orig, double log2_m, le_p
     *out = *orig;
     if (log2_m <= le_log2(orig->m) || isinf(orig->m)) return true;
     if (orig->Xe.mean != 0) {
-        c->error = "NotImplementedError: Amplifying for mu != 0 not implemented.";
+        c->error = "NotImplementedError: Amplifying for \u03bc\u22600 not implemented.";
         return false;
     }
     if (isinf(log2_m)) {
-        c->error = "OverflowError: cannot amplify to infinitely many samples";
+        /* the reference reaches ceil(log(m, 2.0)) with m = oo, and Sage's ceil raises */
+        c->error = "ValueError: Calling ceil() on infinity or NaN";
         return false;
     }
     int64_t kmax = (int64_t)ceil(log2_m);
