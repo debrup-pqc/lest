@@ -8,6 +8,7 @@
 #include "internal.h"
 #include "compat.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -28,6 +29,22 @@ le_ntru_params le_ntru_make(int64_t n, double lnq, le_nd Xs, le_nd Xe, double m,
     r.p.homogeneous = true;
     r.type = type;
     return r;
+}
+
+const char *le_ntru_params_validate(const le_ntru_params *p)
+{
+    if (p->type != LE_NTRU_MATRIX && p->type != LE_NTRU_CIRCULANT && p->type != LE_NTRU_FIXED)
+        return "ValueError: unknown NTRU type";
+    return le_params_validate(&p->p);
+}
+
+/* le_ntru_params_validate followed by le_ntru_normalize */
+static const char *ntru_prepare(le_ntru_params *p)
+{
+    const char *e = le_ntru_params_validate(p);
+    if (e) return e;
+    if (!le_ntru_normalize(p)) return "InsufficientSamplesError: m < 1";
+    return NULL;
 }
 
 bool le_ntru_normalize(le_ntru_params *r)
@@ -178,7 +195,8 @@ le_result le_ntru_dsd(const le_ntru_params *params, le_rc model)
     if (params->p.Xs.stddev != params->p.Xe.stddev)
         return le_result_error("NotImplementedError: Dense sublattice attack not supported for Xs != Xe");
     le_ntru_params np = *params;
-    if (!le_ntru_normalize(&np)) return le_result_error("InsufficientSamplesError: m < 1");
+    const char *bad = ntru_prepare(&np);
+    if (bad) return le_result_error(bad);
     const le_params *p = &np.p;
     /* allow for a larger embedding lattice dimension: Bai and Galbraith */
     int64_t m = p->Xs.stddev <= p->Xe.stddev ? (int64_t)p->m + p->n : (int64_t)p->m;
@@ -257,7 +275,8 @@ static const struct { const char *name; ntru_fn fn; } ntru_attacks[] = {
 le_result le_ntru_attack(const le_ntru_params *params, const char *name, le_rc model)
 {
     le_ntru_params p = *params;
-    if (!le_ntru_normalize(&p)) return le_result_error("InsufficientSamplesError: m < 1");
+    const char *bad = ntru_prepare(&p);
+    if (bad) return le_result_error(bad);
     for (size_t i = 0; i < sizeof ntru_attacks / sizeof *ntru_attacks; i++)
         if (!strcmp(ntru_attacks[i].name, name)) return ntru_attacks[i].fn(&p, model);
     return le_result_error("unknown attack");
@@ -303,11 +322,15 @@ static bool denied(const char *deny, const char *name)
 int le_ntru_estimate(const le_ntru_params *params, const le_estimate_opts *opts, le_estimate_result *out)
 {
     le_ntru_params p = *params;
-    if (!le_ntru_normalize(&p)) return -1;
+    memset(out, 0, sizeof *out);
+    const char *bad = ntru_prepare(&p);
+    if (bad) {
+        snprintf(out->error, sizeof out->error, "%s", bad);
+        return -1;
+    }
 
     job j;
     memset(&j, 0, sizeof j);
-    memset(out, 0, sizeof *out);
     j.p = &p;
     j.out = out;
     j.model = opts ? opts->model : LE_RC_MATZOV;
@@ -326,8 +349,9 @@ int le_ntru_estimate(const le_ntru_params *params, const le_estimate_opts *opts,
     } else {
         le_thread th[LE_MAX_ATTACKS];
         int started = 0;
+        /* index by `started`, so a failed create leaves no gap in the handles to join */
         for (int t = 0; t < jobs; t++)
-            if (le_thread_create(&th[t], worker, &j) == 0) started++;
+            if (le_thread_create(&th[started], worker, &j) == 0) started++;
         if (started == 0) worker(&j);
         for (int t = 0; t < started; t++) le_thread_join(th[t]);
     }

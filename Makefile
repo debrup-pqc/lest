@@ -36,21 +36,27 @@ build/test_sage_sqrt: tests/test_sage_sqrt.c $(filter-out build/main.o,$(OBJ))
 build/test_chi2: tests/test_chi2.c build/num.o
 	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDLIBS)
 
+build/test_validate: tests/test_validate.c $(filter-out build/main.o,$(OBJ))
+	$(CC) $(CPPFLAGS) $(CFLAGS) -o $@ $^ $(LDLIBS)
+
 build/ntru.o: src/ntru_tables.h
 
-test: build/test_beta_cdf build/test_gb build/test_beta_tail build/test_sage_sqrt build/test_chi2
+test: build/test_beta_cdf build/test_gb build/test_beta_tail build/test_sage_sqrt build/test_chi2 \
+      build/test_validate
 	./build/test_beta_cdf
 	./build/test_gb
 	./build/test_beta_tail
 	./build/test_sage_sqrt
 	./build/test_chi2
+	./build/test_validate
 
 # compare against the main LWE reference dataset
 check: build/lest test
 	python3 tools/check.py
 
 # every comparison with the reference that needs no Sage: the main LWE dataset, both held-out
-# sets, whole estimates, SIS lattice, and the NTRU and SIS large_norm datasets
+# sets, whole estimates, SIS lattice, the NTRU and SIS large_norm datasets, and the check that
+# malformed input is refused
 check-all: build/lest test
 	python3 tools/check_all.py
 

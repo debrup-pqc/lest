@@ -23,6 +23,9 @@
 static inline double le_log2(double x) { return log(x) / M_LN2; }
 
 void le_params_replace(le_params *p, le_nd Xs, le_nd Xe, double m);
+/* le_params_validate followed by le_params_normalize: NULL if the instance can be estimated,
+ * else the message to report. Every attack entry point starts with this. */
+const char *le_params_prepare(le_params *p);
 double le_pow2_gap(const char *digits, int64_t *ceil_log2);
 
 /* corrected mode (cost.c); read-only while estimates run */
@@ -48,6 +51,8 @@ le_result le_result_error(const char *msg);
 
 /* ---- local_minimum (search.c), a line-by-line port of estimator/util.py ---------------- */
 
+#define LE_LM_SEEN 128          /* capacity of le_lm.seen; see the comment there */
+
 typedef struct {
     int64_t start, stop;           /* current bounds (in units of `precision`) */
     int64_t init_lo, init_hi;
@@ -58,8 +63,16 @@ typedef struct {
     bool has_best;
     le_cost best;
     int64_t best_x;
-    int64_t *seen;
-    int nseen, cap;
+    /*
+     * The points already visited. The search is a bisection over [init_lo, init_hi] (at most
+     * 3 + log2 of the range steps, so under 40 for any range an int64 can hold) followed by a
+     * neighbourhood of 2*precision points, so LE_LM_SEEN is far more than it can ever use and
+     * the array needs no allocation. `overflow` would mean that bound is wrong: the search
+     * stops rather than writing past the array.
+     */
+    int64_t seen[LE_LM_SEEN];
+    int nseen;
+    bool overflow;
     /* smallerf of the reference; NULL means Cost.__le__ */
     bool (*smaller)(const le_cost *x, const le_cost *best, void *ctx);
     void *smaller_ctx;
@@ -68,6 +81,9 @@ typedef struct {
 /* returns false where the reference raises ValueError("Incorrect bounds") */
 bool le_lm_init(le_lm *it, int64_t start, int64_t stop, int64_t precision);
 bool le_lm_next(le_lm *it, int64_t *x);
+/* True if the search visited more points than le_lm.seen can hold and stopped early, so `best`
+ * is not the local minimum. Unreachable for the ranges the attacks search; checked, not assumed. */
+bool le_lm_overflow(const le_lm *it);
 void le_lm_update(le_lm *it, le_cost res);
 /* neighbourhood of the best point: [*lo, *hi) */
 void le_lm_neighborhood(const le_lm *it, int64_t *lo, int64_t *hi);

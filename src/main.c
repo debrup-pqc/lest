@@ -30,6 +30,7 @@
  *    "Xs": {"kind": "Ternary"}, "Xe": {"kind": "DiscreteGaussian", "stddev": 3.19}}
  * Output, one object per (set, attack), with the reference's cost keys (large values as log2_*).
  */
+#include <errno.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -102,12 +103,25 @@ static bool json_token(const char *v, char *buf, size_t n)
     return true;
 }
 
+/* a finite number, with the whole token consumed: "12abc", "nan" and "1e999" are rejected */
 static bool json_number(const char *obj, const char *key, double *out)
 {
     char buf[64];
     if (!json_token(json_get(obj, key), buf, sizeof buf)) return false;
-    *out = strtod(buf, NULL);
+    char *end;
+    errno = 0;
+    double v = strtod(buf, &end);
+    if (end == buf || *end || errno == ERANGE || !isfinite(v)) return false;
+    *out = v;
     return true;
+}
+
+/* the same for a value that must be a whole number small enough to convert (see le_to_index) */
+static bool json_index(const char *obj, const char *key, int64_t *out)
+{
+    double v;
+    if (!json_number(obj, key, &v)) return false;
+    return le_to_index(v, out);
 }
 
 /* ---- parameter sets --------------------------------------------------------------------- */
@@ -117,24 +131,28 @@ static bool parse_nd(const char *obj, le_nd *D)
     char kind[32];
     double a = 0, b = 0;
     if (!obj || !json_token(json_get(obj, "kind"), kind, sizeof kind)) return false;
+    int64_t i = 0, k = 0;
     if (!strcmp(kind, "DiscreteGaussian")) {
-        if (!json_number(obj, "stddev", &a)) return false;
+        if (!json_number(obj, "stddev", &a) || !(a > 0)) return false;
         *D = le_nd_gaussian(a);
     } else if (!strcmp(kind, "CenteredBinomial")) {
-        if (!json_number(obj, "eta", &a)) return false;
-        *D = le_nd_centered_binomial((int64_t)a);
+        if (!json_index(obj, "eta", &i) || i < 1) return false;
+        *D = le_nd_centered_binomial(i);
     } else if (!strcmp(kind, "Uniform")) {
         if (!json_number(obj, "a", &a) || !json_number(obj, "b", &b)) return false;
+        if (a != floor(a) || b != floor(b) || a > b) return false;
+        if (fabs(a) > (double)LE_MAX_N || fabs(b) > (double)LE_MAX_N) return false;
         *D = le_nd_uniform(a, b);
     } else if (!strcmp(kind, "UniformMod")) {
-        if (!json_number(obj, "q", &a)) return false;
-        *D = le_nd_uniform_mod(a);
+        if (!json_index(obj, "q", &i) || i < 1) return false;
+        *D = le_nd_uniform_mod((double)i);
     } else if (!strcmp(kind, "SparseTernary")) {
-        if (!json_number(obj, "p", &a) || !json_number(obj, "m", &b)) return false;
-        *D = le_nd_sparse_ternary((int64_t)a, (int64_t)b, -1);
+        if (!json_index(obj, "p", &i) || !json_index(obj, "m", &k)) return false;
+        *D = le_nd_sparse_ternary(i, k, -1);
     } else if (!strcmp(kind, "TUniform")) {
-        if (!json_number(obj, "b", &a)) return false;
-        *D = le_nd_tuniform((int64_t)a);
+        /* the support is [-2^b, 2^b], so b must be non-negative and well inside the exponent range */
+        if (!json_index(obj, "b", &i) || i < 0 || i > 1000) return false;
+        *D = le_nd_tuniform(i);
     } else if (!strcmp(kind, "Binary")) {
         *D = le_nd_uniform(0, 1);
     } else if (!strcmp(kind, "Ternary")) {
@@ -149,15 +167,22 @@ static bool parse_params(const char *line, le_params *p, char *id, size_t idlen)
 {
     static char q[8192];
     char mbuf[64];
-    double n;
+    int64_t n;
+    double m;
     le_nd Xs, Xe;
     if (!json_token(json_get(line, "id"), id, idlen)) return false;
-    if (!json_number(line, "n", &n)) return false;
-    if (!json_token(json_get(line, "q"), q, sizeof q)) return false;
+    if (!json_index(line, "n", &n)) return false;
+    if (!json_token(json_get(line, "q"), q, sizeof q) || !le_modulus_digits_valid(q)) return false;
     if (!json_token(json_get(line, "m"), mbuf, sizeof mbuf)) return false;
+    if (!strcmp(mbuf, "oo")) {
+        m = INFINITY;
+    } else {
+        int64_t mi;
+        if (!json_index(line, "m", &mi)) return false;
+        m = (double)mi;
+    }
     if (!parse_nd(json_get(line, "Xs"), &Xs) || !parse_nd(json_get(line, "Xe"), &Xe)) return false;
-    double m = strcmp(mbuf, "oo") == 0 ? INFINITY : strtod(mbuf, NULL);
-    *p = le_params_make((int64_t)n, le_ln_decimal(q), Xs, Xe, m);
+    *p = le_params_make(n, le_ln_decimal(q), Xs, Xe, m);
     le_params_set_modulus(p, q);
     return true;
 }
@@ -511,7 +536,7 @@ static int estimate_main(int argc, char **argv)
         }
         le_estimate_result r;
         if (le_estimate(&p, &opts, &r) != 0) {
-            fprintf(stderr, "%s: InsufficientSamplesError: m < 1\n", pid);
+            fprintf(stderr, "%s: %s\n", pid, r.error);
             bad = 1;
             continue;
         }
@@ -632,7 +657,7 @@ static int ntru_main(int argc, char **argv)
         } else {
             le_estimate_result r;
             if (le_ntru_estimate(&p, &opts, &r) != 0) {
-                fprintf(stderr, "%s: InsufficientSamplesError: m < 1\n", pid);
+                fprintf(stderr, "%s: %s\n", pid, r.error);
                 bad = 1;
                 continue;
             }
@@ -650,14 +675,17 @@ static bool parse_sis(const char *line, le_sis_params *p, char *id, size_t idlen
 {
     static char q[8192];
     char buf[64];
-    double n, m, B;
+    int64_t n, m;
+    double B;
     if (!json_token(json_get(line, "id"), id, idlen)) snprintf(id, idlen, "sis");
-    if (!json_number(line, "n", &n) || !json_number(line, "m", &m) || !json_number(line, "length_bound", &B)) return false;
-    if (!json_token(json_get(line, "q"), q, sizeof q)) return false;
+    if (!json_index(line, "n", &n) || !json_index(line, "m", &m)) return false;
+    if (!json_number(line, "length_bound", &B) || !(B > 0)) return false;
+    if (!json_token(json_get(line, "q"), q, sizeof q) || !le_modulus_digits_valid(q)) return false;
     if (!json_token(json_get(line, "norm"), buf, sizeof buf)) snprintf(buf, sizeof buf, "2");
+    if (strcmp(buf, "2") && strcmp(buf, "oo") && strcmp(buf, "inf")) return false;
     memset(p, 0, sizeof *p);
-    p->n = (int64_t)n;
-    p->m = m;
+    p->n = n;
+    p->m = (double)m;
     p->length_bound = B;
     p->lnq = le_ln_decimal(q);
     p->q = strtod(q, NULL);
@@ -675,12 +703,23 @@ static int sis_main(int argc, char **argv)
         bool has = i + 1 < argc;
         if (!strcmp(a, "--json")) json = true;
         else if (!strcmp(a, "--corrected")) le_set_corrected(true);
-        else if (!strcmp(a, "--cost-model") && has) model = !strcmp(argv[++i], "ADPS16") ? LE_RC_ADPS16 : LE_RC_MATZOV;
+        else if (!strcmp(a, "--cost-model") && has) {
+            const char *mname = argv[++i];
+            if (!strcmp(mname, "ADPS16")) model = LE_RC_ADPS16;
+            else if (!strcmp(mname, "MATZOV")) model = LE_RC_MATZOV;
+            else { fprintf(stderr, "--cost-model: MATZOV or ADPS16\n"); return 2; }
+        }
         else if (!strcmp(a, "--n") && has) n = argv[++i];
         else if (!strcmp(a, "--q") && has) q = argv[++i];
         else if (!strcmp(a, "--m") && has) m = argv[++i];
         else if (!strcmp(a, "--bound") && has) B = argv[++i];
-        else if (!strcmp(a, "--norm") && has) norm = argv[++i];
+        else if (!strcmp(a, "--norm") && has) {
+            norm = argv[++i];
+            if (strcmp(norm, "2") && strcmp(norm, "oo") && strcmp(norm, "inf")) {
+                fprintf(stderr, "--norm: 2 or oo\n");
+                return 2;
+            }
+        }
         else if (!strcmp(a, "--id") && has) id = argv[++i];
         else if (!strcmp(a, "--attack") && has) {
             attack = argv[++i];
@@ -794,18 +833,19 @@ int main(int argc, char **argv)
             continue;
         }
         /* like the reference harness, every attack sees the normalised instance */
-        bool normal = le_params_normalize(&p);
+        const char *unusable = le_params_validate(&p);
+        if (!unusable && !le_params_normalize(&p)) unusable = "InsufficientSamplesError: m < 1";
         char list[256];
         snprintf(list, sizeof list, "%s", attacks);
         for (char *a = strtok(list, ","); a; a = strtok(NULL, ",")) {
             double t0 = now();
             le_result r;
-            if (normal) {
+            if (!unusable) {
                 r = run_attack(a, &p);
             } else {
                 memset(&r, 0, sizeof r);
                 r.status = LE_ERROR;
-                snprintf(r.error, sizeof r.error, "InsufficientSamplesError: m < 1");
+                snprintf(r.error, sizeof r.error, "%s", unusable);
             }
             print_result(id, a, &r, now() - t0);
         }

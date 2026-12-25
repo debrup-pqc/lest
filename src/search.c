@@ -16,8 +16,8 @@ bool le_lm_init(le_lm *it, int64_t start, int64_t stop, int64_t precision)
     it->orig_stop = stop;
     start = ceil_div(start, precision);
     stop = floor_div(stop, precision);
-    it->seen = NULL;
-    it->nseen = it->cap = 0;
+    it->nseen = 0;
+    it->overflow = false;
     it->smaller = NULL;
     it->smaller_ctx = NULL;
     if (stop < start) return false;
@@ -42,8 +42,11 @@ static bool seen(const le_lm *it, int64_t x)
     return false;
 }
 
+bool le_lm_overflow(const le_lm *it) { return it->overflow; }
+
 bool le_lm_next(le_lm *it, int64_t *x)
 {
+    if (it->overflow) return false;
     if (it->has_next && !seen(it, it->next_x) && it->init_lo <= it->next_x && it->next_x <= it->init_hi) {
         it->last_x = it->next_x;
         it->has_next = false;
@@ -56,9 +59,9 @@ bool le_lm_next(le_lm *it, int64_t *x)
 void le_lm_update(le_lm *it, le_cost res)
 {
     if (!seen(it, it->last_x)) {
-        if (it->nseen == it->cap) {
-            it->cap = it->cap ? 2 * it->cap : 32;
-            it->seen = realloc(it->seen, (size_t)it->cap * sizeof *it->seen);
+        if (it->nseen == LE_LM_SEEN) {  /* cannot happen; stop rather than overrun the array */
+            it->overflow = true;
+            return;
         }
         it->seen[it->nseen++] = it->last_x;
     }
@@ -114,11 +117,8 @@ void le_lm_neighborhood(const le_lm *it, int64_t *lo, int64_t *hi)
     *hi = x + it->precision < it->orig_stop ? x + it->precision : it->orig_stop;
 }
 
-void le_lm_free(le_lm *it)
-{
-    free(it->seen);
-    it->seen = NULL;
-}
+/* kept so that callers need not change; le_lm owns no memory */
+void le_lm_free(le_lm *it) { (void)it; }
 
 double le_fminbound(double (*f)(double, void *), void *ctx, double x1, double x2,
                     double xatol, int maxfun, double *fval)

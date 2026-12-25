@@ -250,7 +250,8 @@ static le_cost sparse_solve(gb_ctx *c, const le_params *p)
 static le_result arora_gb_composed(const le_params *params, bool bounded_only)
 {
     le_params p = *params;
-    if (!le_params_normalize(&p)) return le_result_error("InsufficientSamplesError: m < 1");
+    const char *bad = le_params_prepare(&p);
+    if (bad) return le_result_error(bad);
     gb_ctx c = {NULL, ARORA_WORK_LIMIT, bounded_only};
     le_cost cost;
     if (bounded_only && !le_nd_is_sparse(&p.Xs))

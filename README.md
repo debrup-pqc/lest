@@ -120,6 +120,16 @@ lest.sis_estimate(n=1024, q=8380417, m=2304, length_bound=350209, norm="oo")
 model, faithful or corrected mode) and, per attack, the `source` the reference cites for it.
 `lest --version` prints the version and reference commit.
 
+### Valid parameters
+
+lest reproduces the reference's *numbers*, not its willingness to be fed nonsense: a dimension of
+zero or NaN, a modulus below 2, a fractional or negative sample count, or a secret with more
+non-zero coordinates than coordinates is rejected with an error rather than answered with a
+cost. The checks are in the library, not only the command line
+(`le_params_validate`, `le_ntru_params_validate`, `le_sis_params_validate`), so an embedder gets
+them too; `n` and `m` are capped at `LE_MAX_N` (2^30). `tools/check_inputs.py`, part of
+`make check-all`, keeps this honest.
+
 ## What is covered
 
 | estimator | attacks | not ported |
@@ -158,8 +168,10 @@ explains what exact agreement took.
 
 ```
 include/, src/    the library and the lest command-line tool
-tests/            unit tests for the numerical routines, with reference values (tests/data/)
-tools/            checkers comparing lest with the reference, reproduce.sh, fetch_reference.sh
+tests/            unit tests for the numerical routines, with reference values (tests/data/),
+                  and the library's input-validation invariants (test_validate.c)
+tools/            checkers comparing lest with the reference, the malformed-input check
+                  (check_inputs.py), reproduce.sh, fetch_reference.sh
 validation/       reference datasets: LWE (main and two held-out sets), NTRU, SIS
 benchmarks/       time and memory against the reference, and a profile of the reference
 studies/          faithful versus corrected estimates; HE Standard security curves

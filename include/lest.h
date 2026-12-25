@@ -54,10 +54,44 @@ typedef struct {
 } le_params;
 
 le_params le_params_make(int64_t n, double lnq, le_nd Xs, le_nd Xe, double m);
-/* Sets lnq, q and pow2_gap from the decimal digits of the modulus. */
+/* Sets lnq, q and pow2_gap from the decimal digits of the modulus. Does nothing and leaves the
+ * fields untouched if the digits are not a usable decimal integer (le_modulus_digits_valid). */
 void le_params_set_modulus(le_params *p, const char *digits);
 /* Returns false if m < 1 (InsufficientSamplesError in the reference). */
 bool le_params_normalize(le_params *p);
+
+/* ---- validation ------------------------------------------------------------------------ */
+
+/*
+ * The estimator is a numerical port, not a parser: it assumes an instance that makes sense, and
+ * on a degenerate one (a dimension of zero or NaN, a modulus below 2, a negative sample count)
+ * it would report a confident but meaningless cost, or convert a non-representable double to an
+ * integer, which is undefined behaviour. Every entry point below validates first and reports an
+ * error instead; callers that build an le_params by hand can check it up front with these.
+ *
+ * Each returns NULL if the instance is usable, otherwise a message (a string literal, so it
+ * stays valid) naming what is wrong.
+ */
+const char *le_params_validate(const le_params *p);
+
+/* The largest dimension and sample count accepted: beyond this the per-instance arrays cannot
+ * be sized without overflowing. Far above any realistic parameter set (the HE Standard stops
+ * at n = 2^17). */
+#define LE_MAX_N ((int64_t)1 << 30)
+
+/*
+ * True if `digits` is a usable modulus: a non-empty run of at most LE_MAX_Q_DIGITS decimal
+ * digits, with no sign, point, exponent or space. le_params_set_modulus and le_ln_decimal
+ * read the digits directly and have no way to signal a bad one, so check before calling them.
+ */
+#define LE_MAX_Q_DIGITS 8190
+bool le_modulus_digits_valid(const char *digits);
+
+/* Converts a double that is meant to be a dimension or sample count to an integer. Returns
+ * false (leaving *out alone) for NaN, an infinity, a fractional value, or one outside
+ * [-LE_MAX_N, LE_MAX_N]; a float-to-integer conversion out of range is undefined behaviour in C.
+ * A negative value converts: the validators report it, which reads better than "cannot parse". */
+bool le_to_index(double v, int64_t *out);
 
 /* ---- lattice reduction cost models (estimator/reduction.py) --------------------------- */
 
@@ -129,6 +163,7 @@ typedef struct {
     int n;
     le_estimate_entry e[LE_MAX_ATTACKS];
     int best;               /* index of the cheapest finite attack, -1 if none */
+    char error[160];        /* why the parameters were rejected, when the call returns -1 */
 } le_estimate_result;
 
 typedef struct {
@@ -156,6 +191,8 @@ typedef struct {
 le_ntru_params le_ntru_make(int64_t n, double lnq, le_nd Xs, le_nd Xe, double m, le_ntru_type type);
 /* NTRUParameters.normalize(): swap secret and noise if the noise is narrower; false if m < 1 */
 bool le_ntru_normalize(le_ntru_params *p);
+/* NULL if the instance is usable, else a message; see le_params_validate. */
+const char *le_ntru_params_validate(const le_ntru_params *p);
 /* the dense sublattice attack [AC:DucWoe21] (PrimalDSD); the cost has a real block size */
 le_result le_ntru_dsd(const le_ntru_params *params, le_rc model);
 /* one attack of NTRU.estimate() by name (usvp, dsd, bdd, bdd_hybrid, bdd_mitm_hybrid), on the
@@ -174,6 +211,9 @@ typedef struct {
     double m;               /* SIS input length (columns) */
     bool infinity_norm;     /* l_inf if true, else Euclidean */
 } le_sis_params;
+
+/* NULL if the instance is usable, else a message; see le_params_validate. */
+const char *le_sis_params_validate(const le_sis_params *p);
 
 /* SIS.estimate()'s lattice attack (estimator/sis_lattice.py), GSA shape */
 le_result le_sis_lattice(const le_sis_params *params, le_rc model);

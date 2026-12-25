@@ -1,6 +1,7 @@
 """
-Every comparison with the committed reference data, as `make check-all` runs it (after the unit
-tests), for builds without make, e.g. MSVC through CMake.
+Every comparison with the committed reference data, plus the malformed-input check, as
+`make check-all` runs them (after the unit tests), for builds without make, e.g. MSVC through
+CMake.
 
 Usage:  python3 tools/check_all.py [--lest build/lest]
 """
@@ -20,6 +21,7 @@ CHECKS = [
     ["check_ntru_sis.py", "ntru", "--dataset", "validation/ntru-dev"],
     ["check_ntru_sis.py", "ntru", "--dataset", "validation/ntru-heldout"],
     ["check_ntru_sis.py", "sis", "--dataset", "validation/sis-large-norm"],
+    ["check_inputs.py"],
 ]
 
 

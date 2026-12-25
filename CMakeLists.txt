@@ -34,7 +34,7 @@ target_link_libraries(lest PRIVATE lestcore)
 install(TARGETS lest RUNTIME DESTINATION bin)
 
 enable_testing()
-foreach(t beta_cdf beta_tail chi2 gb sage_sqrt)
+foreach(t beta_cdf beta_tail chi2 gb sage_sqrt validate)
   add_executable(test_${t} tests/test_${t}.c)
   target_include_directories(test_${t} PRIVATE src)
   target_link_libraries(test_${t} PRIVATE lestcore)

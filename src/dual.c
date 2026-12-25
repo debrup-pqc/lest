@@ -57,6 +57,10 @@ static dual_eval dual_cost(const le_params *p, le_rc model, int64_t beta)
 
 le_result le_dual(const le_params *p, le_rc model)
 {
+    /* the reference's plain dual() calls DualHybrid.optimize_blocksize directly, which does not
+     * normalise the instance, so this only validates */
+    const char *bad = le_params_validate(p);
+    if (bad) return le_result_error(bad);
     const int64_t opt_step = 8;
     int64_t max_beta = (int64_t)fmax(fmin(p->m, LE_MAX_BETA), 40 + opt_step);
 

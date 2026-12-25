@@ -2,6 +2,7 @@
 #include "internal.h"
 #include "compat.h"
 
+#include <stdio.h>
 #include <string.h>
 
 typedef le_result (*attack_fn)(const le_params *);
@@ -76,11 +77,15 @@ static const le_result *find(const le_estimate_result *r, const char *name)
 int le_estimate(const le_params *params, const le_estimate_opts *opts, le_estimate_result *out)
 {
     le_params p = *params;
-    if (!le_params_normalize(&p)) return -1;
+    memset(out, 0, sizeof *out);
+    const char *bad = le_params_prepare(&p);
+    if (bad) {
+        snprintf(out->error, sizeof out->error, "%s", bad);
+        return -1;
+    }
 
     job j;
     memset(&j, 0, sizeof j);
-    memset(out, 0, sizeof *out);
     j.p = &p;
     j.out = out;
     const char *deny = opts ? opts->deny : NULL;
@@ -111,8 +116,9 @@ int le_estimate(const le_params *params, const le_estimate_opts *opts, le_estima
     } else {
         le_thread th[LE_MAX_ATTACKS];
         int started = 0;
+        /* index by `started`, so a failed create leaves no gap in the handles to join */
         for (int t = 0; t < jobs; t++)
-            if (le_thread_create(&th[t], worker, &j) == 0) started++;
+            if (le_thread_create(&th[started], worker, &j) == 0) started++;
         if (started == 0) worker(&j);
         for (int t = 0; t < started; t++) le_thread_join(th[t]);
     }
